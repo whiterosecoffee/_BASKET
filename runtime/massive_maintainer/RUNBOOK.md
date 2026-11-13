@@ -532,3 +532,35 @@ code is unchanged; its previous independent acceptance does not extend to this n
 placement utility or qualify the historical corpus. Placement is complete; shared
 _MAP route adoption, qualified coverage and ticker-consumer acceptance remain open.
 The old metadata-only staging status above is superseded only for placement.
+
+### Automated archive QC and receiver acknowledgment - 2026-11-13
+
+Implemented archive_qc.py / ARCHIVE_QC.md in the existing FETCH lane. Reused owned
+placement/decimal/durable-write helpers and adapted #207 exact-hash/strict-decimal
+receipt practices from 7cf99d3 without editing its scope. Report schema is
+fetch.archive-qc@1; final row policy legacy.minute.validation@4 pins implementation
+bundle hashes and input hash. No source normalization or acquisition executed.
+
+Measured: 356 metadata routes admitted; only NVDA deeply scanned. All 495,319
+records inspected in 36.161 seconds with unchanged input SHA-256. 256,054 OHLC bars
+and 239,264 price-only moments pass their respective structural checks; labels and
+null OHLC remain distinct. One 1day bar is reported outside the minute policy.
+No duplicate/conflicting timestamps among supported observations. Stored volume
+is integral; no claim that original fractional precision has been recovered.
+Earlier restrictive reports were retained; schema revisions corrected the mistaken
+assumption that all minute observations must be OHLC bars. Final unchanged replay
+parsed zero records and reused prior hash evidence through metadata checks.
+
+Validation: python -B -m unittest discover -s runtime/massive_maintainer -t .
+-p "test_*.py" -q: 119 pass, including 22 new QC cases. No separate independent
+acceptance is claimed. Private report/receipt retains source, code and result pins.
+Coordinator reports NVDA and _MAP receiver reads acknowledged; qualification and
+route enforcement/adoption remain separately evidenced, not implied by delivery.
+
+Refresh inspection found no matching Windows task; repetition triggers are
+supported but not activated. Current admission refuses any legacy ticker and an
+existing partition. Next owned repair: hash-bound interval inventory and incremental
+refresh admission tests, preserving old observations and requesting only demonstrated
+absent ranges. Five-minute full-roster PRE/RTH/AH refresh is the intended outcome,
+not a claim of an installed runner or current source entitlement. No live provider
+calls, scheduling changes, production rewrites or shared-owner edits occurred.
