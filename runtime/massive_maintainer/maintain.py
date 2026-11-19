@@ -143,10 +143,11 @@ def quarantine_response(root, reason, evidence, ticker=None, day=None, error_typ
         sha=ev['sha256']
         if not isinstance(sha,str) or not re.fullmatch(r'[0-9a-f]{64}',sha):
             raise ValueError('invalid quarantine raw identity')
-        rel='raw/'+sha+'.json'
+        suffix='.http' if type(ev.get('http_status')) is int and 100<=ev['http_status']<=599 else '.json'
+        rel='raw/'+sha+suffix
         if digest((root/rel).read_bytes())!=sha:
             raise ValueError('quarantine raw checksum mismatch')
-        proof={k:ev[k] for k in ('endpoint','request_params','method','source') if k in ev}
+        proof={k:ev[k] for k in ('endpoint','request_params','method','source','http_status') if k in ev}
         proof.update(sha256=sha,path=rel)
         proofs[digest(encode(proof))]=proof
     if not proofs: return None
@@ -257,6 +258,19 @@ class Massive:
                     raise
                 return body, evidence
             except urllib.error.HTTPError as e:
+                # HTTP failures are acquired responses too; retain bytes before disposition/retry.
+                error_raw = e.read()
+                if key.encode() in error_raw:
+                    raise ValueError('credential reflected; error response not archived') from None
+                sha = digest(error_raw)
+                immutable(self.root/'raw'/(sha+'.http'),error_raw)
+                received_at=now()
+                evidence=dict(request_evidence,sha256=sha,path='raw/'+sha+'.http',
+                              http_status=e.code,fetched_at=received_at,
+                              response_received_at=received_at,response_identity='sha256:'+sha)
+                self.last_evidence=evidence
+                immutable(self.root/'raw-receipts'/(digest(encode(evidence))+'.json'),encode(evidence))
+                quarantine_response(self.root,'http_error_response',[evidence],error_type='HTTPError')
                 if e.code not in (429,500,502,503,504):
                     raise RuntimeError('Massive HTTP '+str(e.code)) from None
                 try:

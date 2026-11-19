@@ -25,6 +25,22 @@
     "same_id_retry": "returns prior or pending acknowledgment; not a fresh source check",
     "cross_id_coalescing": "not implemented",
     "consumer_enforcement": "external reader owners must adopt; legacy resolve remains local-only",
-    "scheduler": "no matching workstation task or attributed scheduled run verified; no activation"
+    "scheduler": "no matching workstation task or attributed scheduled run verified; no activation",
+    "observed_manual_run": {
+      "implementation_revision": "b96554f5d2c2d2c6185fb05ddc46094e52bf6a10",
+      "ticker": "NVDA",
+      "minute_start_utc": "2026-11-19T20:26:00Z",
+      "provider_calls": 2,
+      "inserted": 1,
+      "replay_inserted": 0,
+      "owner_readback": true,
+      "independent_consumer_read": false,
+      "scheduled": false
+    },
+    "verification": {
+      "offline_tests": 157,
+      "independent_acceptance": false,
+      "transport_failure_bodies": "hash-bound .http plus existing raw receipt/quarantine; reflected credentials rejected without persistence"
+    }
   }
 }
