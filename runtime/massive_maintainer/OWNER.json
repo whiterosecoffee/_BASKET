@@ -16,5 +16,15 @@
   "generic_master_implementation": "not extracted in this increment",
   "publication": "not authorized by this record",
   "intended_capability": "ongoing source acquisition, standardization/validation, qualified component-local publication and refresh feedback",
-  "verified_evidence_state": "independently accepted offline cooperative code contract; operational/data/consumer gates separate"
+  "verified_evidence_state": "independently accepted offline cooperative code contract; operational/data/consumer gates separate",
+  "update_before_read": {
+    "callable": "runtime.massive_maintainer.on_demand.update_before_read",
+    "owner_only": true,
+    "new_read_requires_new_read_id": true,
+    "cached_age_skip": false,
+    "same_id_retry": "returns prior or pending acknowledgment; not a fresh source check",
+    "cross_id_coalescing": "not implemented",
+    "consumer_enforcement": "external reader owners must adopt; legacy resolve remains local-only",
+    "scheduler": "no matching workstation task or attributed scheduled run verified; no activation"
+  }
 }
