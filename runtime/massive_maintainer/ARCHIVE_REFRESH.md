@@ -48,3 +48,6 @@ writable workstation share as proof of safe Spark access. DOT must bind an
 existing authenticated read-only mount/private transfer to an immutable snapshot
 hash and receive a Spark-side checksum/read receipt. No raw GitHub publication,
 new public listener, guessed credentials or permissive share is part of this lane.
+
+## Explicit REST adjustment basis
+Exact-range admission accepts split_adjusted (backward-compatible default) or unadjusted. The provider query, returned adjusted boolean, normalized rows and persisted permit/capture must agree. Verification rejects a substituted basis; no numeric conversion is performed. Dated instrument reference remains mandatory. Existing cross-basis or connector/legacy overlap cannot be silently superseded. A caller must still establish retained-range absence and supply owner authorization; this is not a generic acquisition permission or current-feed qualification.

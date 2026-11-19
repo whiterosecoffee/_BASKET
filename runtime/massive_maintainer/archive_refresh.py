@@ -67,20 +67,24 @@ def inventory_inputs(inputs, ticker, start, end):
     return {'pins':pins,'legacy_overlap':legacy_overlap,'occupied':sorted(occupied),'ticker':ticker,'start_t':start,'end_t':end}
 
 
-def admit(inputs, ticker, start, end, cutoff, authorization_ref, inventory_scope_ref, correction_ref=None):
+def admit(inputs, ticker, start, end, cutoff, authorization_ref, inventory_scope_ref, correction_ref=None, *, adjustment="split_adjusted"):
     symbol(ticker);bounds(start,end,cutoff)
+    if adjustment not in ("split_adjusted", "unadjusted"): raise ValueError("unsupported adjustment basis")
     if not authorization_ref or not inventory_scope_ref:
         raise ValueError('explicit owner scope/authorization required')
     inv=inventory_inputs(inputs,ticker,start,end)
     if inv['occupied'] and (not correction_ref or inv['legacy_overlap']):
         raise ValueError('range intersects legacy data or lacks revision authority')
-    return dict(inv, schema=SCHEMA, cutoff=cutoff, authorization_ref=authorization_ref,
+    return dict(inv, schema=SCHEMA, cutoff=cutoff, adjustment=adjustment, authorization_ref=authorization_ref,
                 inventory_scope_ref=inventory_scope_ref, purpose='reconcile_revised' if correction_ref else 'absent_completed_observations', correction_ref=correction_ref,
                 trust='owner-selected retained inventory; scope completeness is an owner assertion')
 
 
 def fetch_exact(client, permit):
     ticker=permit['ticker'];start=permit['start_t'];end=permit['end_t']
+    basis=permit.get('adjustment','split_adjusted')
+    if basis not in ('split_adjusted','unadjusted'): raise ValueError('unsupported adjustment basis')
+    adjusted=basis=='split_adjusted'
     day=bounds(start,end,permit['cutoff']);symbol(ticker)
     if permit.get('schema')!=SCHEMA or not permit.get('authorization_ref') or not permit.get('inventory_scope_ref'):
         raise ValueError('invalid admission')
@@ -97,7 +101,7 @@ def fetch_exact(client, permit):
         ids={k:identity.get(k) for k in ('cik','composite_figi','share_class_figi','primary_exchange','type')}
         if not any(isinstance(ids[k],str) and ids[k].strip() for k in ('cik','composite_figi','share_class_figi')):
             raise ValueError('stable dated identity missing')
-        path=f'/v2/aggs/ticker/{ticker}/range/1/minute/{start}/{end}?adjusted=true&sort=asc&limit=50000'
+        path=f'/v2/aggs/ticker/{ticker}/range/1/minute/{start}/{end}?adjusted={str(adjusted).lower()}&sort=asc&limit=50000'
         visited=set();by_t={};statuses=[]
         while path:
             url=urllib.parse.urlsplit(path)
@@ -105,13 +109,14 @@ def fetch_exact(client, permit):
             expected=f'/v2/aggs/ticker/{ticker}/range/1/minute/{start}/{end}'
             if url.path!=expected or path in visited or len(visited)>=10: raise ValueError('pagination scope')
             visited.add(path);body,ev=client.get(path);evidence.append(ev)
-            if body.get('ticker')!=ticker or body.get('adjusted') is not True or body.get('status') not in ('OK','DELAYED'):
+            if body.get('ticker')!=ticker or body.get('adjusted') is not adjusted or body.get('status') not in ('OK','DELAYED'):
                 raise ValueError('aggregate basis/identity/status')
             statuses.append(body['status'])
             rows=body.get('results',[])
             if not isinstance(rows,list): raise ValueError('results schema')
             for row in rows:
                 normalized=normalize(row,ticker,day)
+                normalized['adjustment']=basis
                 if not start<=normalized['t']<=end: raise ValueError('provider widened range')
                 if normalized['t'] in by_t and by_t[normalized['t']]!=normalized:
                     raise ValueError('conflicting provider duplicate')
@@ -120,7 +125,7 @@ def fetch_exact(client, permit):
         result={'schema':SCHEMA,'ticker':ticker,'start_t':start,'end_t':end,'cutoff':permit['cutoff'],
                 'rows':[by_t[t] for t in sorted(by_t)],'raw':evidence,'identity':ids,'reference_date':day,
                 'source_status':'OK' if all(s=='OK' for s in statuses) else 'DELAYED','pagination_complete':True,
-                'adjustment':'split_adjusted','available_at':None,'captured_at':now(),
+                'adjustment':basis,'available_at':None,'captured_at':now(),
                 'missing_minutes':[t for t in range(start,end+1,60000) if t not in by_t],
                 'gap_meaning':'provider returned no aggregate; no inferred zero bar or calendar classification',
                 'admission_sha256':digest(encode(permit))}
@@ -178,7 +183,7 @@ def verify_capture(root, capture):
     stored=root/'range-captures'/(digest(encode(capture))+'.json')
     if not stored.is_file() or stored.read_bytes()!=encode(capture):
         raise ValueError('immutable capture absent or changed')
-    if capture.get('schema')!=SCHEMA or capture.get('adjustment')!='split_adjusted' or capture.get('source_status') not in ('OK','DELAYED') or capture.get('pagination_complete') is not True:
+    if capture.get('schema')!=SCHEMA or capture.get('adjustment') not in ('split_adjusted','unadjusted') or capture.get('source_status') not in ('OK','DELAYED') or capture.get('pagination_complete') is not True:
         raise ValueError('capture qualification incomplete')
     day=bounds(capture['start_t'],capture['end_t'],capture['cutoff'])
     if not capture.get('raw') or not capture.get('identity'):
@@ -187,6 +192,8 @@ def verify_capture(root, capture):
     permit=json.loads(permit_path.read_bytes())
     if digest(encode(permit))!=capture['admission_sha256'] or any(permit[k]!=capture[k] for k in ('ticker','start_t','end_t','cutoff')):
         raise ValueError('admission/capture binding mismatch')
+    if permit.get('adjustment','split_adjusted')!=capture['adjustment']: raise ValueError('admission basis mismatch')
+    adjusted=capture['adjustment']=='split_adjusted'
     reconstructed={};reference_seen=False
     for ev in capture['raw']:
         if not re.fullmatch(r'[0-9a-f]{64}',ev['sha256']): raise ValueError('raw hash invalid')
@@ -199,10 +206,11 @@ def verify_capture(root, capture):
                 raise ValueError('raw reference mismatch')
             reference_seen=True
         if isinstance(body.get('results'),list):
-            if body.get('ticker')!=capture['ticker'] or body.get('adjusted') is not True or body.get('status') not in ('OK','DELAYED'):
+            if body.get('ticker')!=capture['ticker'] or body.get('adjusted') is not adjusted or body.get('status') not in ('OK','DELAYED'):
                 raise ValueError('raw basis/status mismatch')
             for row in body['results']:
                 n=normalize(row,capture['ticker'],day)
+                n['adjustment']=capture['adjustment']
                 if n['t'] in reconstructed and reconstructed[n['t']]!=n: raise ValueError('raw conflict')
                 reconstructed[n['t']]=n
     if not reference_seen: raise ValueError('raw reference absent')
@@ -210,7 +218,9 @@ def verify_capture(root, capture):
         raise ValueError('normalized capture not bound to raw rows')
     seen=set()
     for row in capture['rows']:
-        if row.get('ticker')!=capture['ticker'] or normalize(row,capture['ticker'],day)!=row:
+        expected=normalize(row,capture['ticker'],day)
+        expected['adjustment']=capture['adjustment']
+        if row.get('ticker')!=capture['ticker'] or expected!=row:
             raise ValueError('normalized row changed')
         if not capture['start_t']<=row['t']<=capture['end_t'] or row['t'] in seen:
             raise ValueError('capture range or duplicate')
