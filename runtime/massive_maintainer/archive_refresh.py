@@ -139,6 +139,9 @@ def economic(row):
 def reconcile(original, capture, *, corrections=False):
     """Retain every original byte; append revisions only for this schema/basis."""
     if original and not original.endswith(b'\n'): raise ValueError('original lacks final newline')
+    if capture.get("schema") == "fetch.retained-connector@1":
+        from .retained_connector import reconcile as retained_reconcile
+        return retained_reconcile(original, capture, corrections=corrections)
     heads={};legacy=set()
     for line in original.splitlines():
         row=parse(line);t=row.get('t')
@@ -169,6 +172,9 @@ def reconcile(original, capture, *, corrections=False):
 
 
 def verify_capture(root, capture):
+    if capture.get("schema") == "fetch.retained-connector@1":
+        from .retained_connector import verify
+        return verify(root, capture)
     stored=root/'range-captures'/(digest(encode(capture))+'.json')
     if not stored.is_file() or stored.read_bytes()!=encode(capture):
         raise ValueError('immutable capture absent or changed')
