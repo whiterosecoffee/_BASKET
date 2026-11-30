@@ -1,0 +1,2 @@
+# vETF Neoclouds
+Read repository AGENTS.md and local state.json first. This B17 research-only node specializes thematic basket work (#118); consume B04 valuation, B02 observations and B05 ownership read-only. Use #115 matched billable-MW contract. Read only needed feature design and dated snapshot. Never edit shared engines or issuer records. Review source dates, segment distinctions, dilution, contract conversion and parent overlap before proposing weights. Unknown inputs remain null. Update state and dated evidence after each increment. No live feed or trade automation.
