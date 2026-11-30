@@ -171,5 +171,46 @@ class HistoricalStateTests(unittest.TestCase):
         self.assertEqual(result["status"], "descriptive_only")
 
 
+    def test_wilder_atr_nonconstant_seed_and_recurrence(self):
+        rows = bars(17)
+        # First bar has no prior close and must not enter the 14-TR seed.
+        rows[0].update(h=110, l=90)
+        rows[15].update(h=105, l=95)
+        rows[16].update(h=103, l=97)
+        self.assertEqual(run(rows[:15])["features"]["200"]["wilder_atr14"], 2)
+        self.assertAlmostEqual(run(rows[:16])["features"]["200"]["wilder_atr14"], 18/7)
+        self.assertAlmostEqual(run(rows)["features"]["200"]["wilder_atr14"], 138/49)
+        # A rolling/simple TR mean would give a different answer.
+        self.assertNotAlmostEqual(run(rows)["features"]["200"]["wilder_atr14"], 40/14)
+
+    def test_zero_atr_displacement_is_null(self):
+        rows = bars(200)
+        for row in rows:
+            row.update(h=100, l=100)
+        state = run(rows)["features"]["200"]
+        self.assertEqual(state["wilder_atr14"], 0)
+        self.assertIsNone(state["distance_atr_units"])
+
+    def test_rank_uses_strict_prior_window_not_current(self):
+        rows = bars(452)
+        rows[-2].update(o=110, h=111, l=109, c=110)
+        rows[-1].update(o=105, h=106, l=104, c=105)
+        # 251 prior zero distances are below current; the prior 110 spike
+        # is above it. Current must not contribute its own half-rank.
+        state = run(rows)["features"]["200"]
+        self.assertEqual(state["rank_prior_n"], 252)
+        self.assertAlmostEqual(state["rank_percentile"], 100*251/252)
+
+    def test_persistence_restarts_after_equality(self):
+        for step in (1, -1):
+            rows = bars(12, step=step)
+            tie = 100 + 5*step  # mean of preceding nine closes (indices 1..9)
+            rows[10].update(o=tie, h=tie+1, l=tie-1, c=tie)
+            self.assertEqual(run(rows[:11])["features"]["10"]["signed_persistence_sessions"], 0)
+            state = run(rows)["features"]["10"]
+            self.assertEqual(state["signed_persistence_sessions"], step)
+            self.assertFalse(state["left_censored"])
+
+
 if __name__ == "__main__":
     unittest.main()
