@@ -1,0 +1,26 @@
+{
+  "purpose": "US-tradable neocloud research sleeve, separate direct compute from landlords",
+  "version": "0.1.0",
+  "owner": "B17-337",
+  "branch": "work/337-vetf-neoclouds",
+  "parents": [
+    "B17",
+    "B04 shared valuation methodology"
+  ],
+  "dependencies": [
+    "#115 matched-date neocloud adapter",
+    "#121 CRWV research",
+    "#118 thematic basket",
+    "B02 price freshness",
+    "B05 ownership"
+  ],
+  "status": "research_provisional",
+  "objectives": [
+    "classify investable candidates",
+    "compare matched periods",
+    "rank 2030 shareholder returns after valuation qualification"
+  ],
+  "feature_design": "feature-design.md",
+  "evidence": "snapshot-2026-11-30.json",
+  "next_action": "Populate matched-date share-price, dilution, debt and GPU replacement economics for CRWV/NBIS/IREN using existing B04 methodology; expand after validation."
+}
