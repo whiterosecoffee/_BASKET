@@ -85,6 +85,35 @@ class MarketGeometryTests(unittest.TestCase):
         self.assertIsNone(r["relatives"]["SMH/QQQ"])
         self.assertIsNone(r["instruments"]["SMH"]["day_pct"] if r["instruments"]["SMH"] else None)
 
+    def test_horizon_iterator_is_shared_by_every_instrument_and_relative(self):
+        series = {ticker: bars(price) for ticker, price in
+                  (("SPY", 750), ("QQQ", 690), ("RSP", 215), ("IWM", 270), ("SMH", 520))}
+        expected = compute_market_geometry(series, ISO(AT), windows=(1, 5, 15))
+        self.assertEqual(compute_market_geometry(series, ISO(AT),
+                                               windows=iter((1, 5, 15))), expected)
+        for instrument in expected["instruments"].values():
+            self.assertEqual(set(instrument["returns_pct"]), {"1", "5", "15"})
+        for relative in expected["relatives"].values():
+            self.assertEqual(set(relative["returns_pct"]), {"1", "5", "15"})
+
+    def test_invalid_horizons_fail_before_emitting_geometry(self):
+        for windows in ((), (0,), (-1,), (True,), (0.5,), ("5",), (5, 5), None):
+            with self.subTest(windows=windows), self.assertRaises(ValueError):
+                compute_market_geometry({"SPY": bars(750)}, ISO(AT), windows=windows)
+
+    def test_bounded_endpoints_require_absolute_minute_alignment(self):
+        for shift in (timedelta(seconds=30), timedelta(microseconds=1)):
+            at = AT + shift
+            start = at - timedelta(minutes=5)
+            with self.subTest(shift=shift), self.assertRaises(ValueError):
+                compute_market_geometry({}, ISO(at), range_start=ISO(start))
+        # Supplied-observation mode has no calendar/minute-completeness claim.
+        at = AT + timedelta(seconds=30)
+        observation = dict(bars(750, 0)[-1], t=ISO(at))
+        result = compute_market_geometry({"SPY": [observation]}, ISO(at))
+        self.assertEqual(result["range_basis"], "supplied_observations")
+        self.assertEqual(result["instruments"]["SPY"]["price_usd"], 750)
+
 
 if __name__ == "__main__":
     unittest.main()

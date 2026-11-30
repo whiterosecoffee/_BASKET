@@ -5,7 +5,7 @@ Each bar: {"t": UTC ISO-8601, "close": positive USD price,
 "low": positive price, "high": positive price, "complete": true}.
 Timestamps represent completed observations; caller supplies a shared as_of.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from math import isfinite
 
 ANCHORS = ("SPY", "QQQ", "RSP", "IWM", "SMH")
@@ -56,18 +56,29 @@ def _normalize(bars, at):
 def compute_market_geometry(series, as_of, prior_closes=None, *, windows=WINDOWS, range_start=None):
     """Return geometry and strictly synchronized relative returns.
 
-    Windows use observation at exactly as_of - N minutes, never nearest-neighbor
-    interpolation. No missing-minute forward filling or cross-session inference.
+    Windows are a nonempty iterable of distinct positive integer minutes and use
+    observation at exactly as_of - N minutes, never nearest-neighbor interpolation.
+    No missing-minute forward filling or cross-session inference. Iterables are
+    consumed once so every instrument and relative uses the same horizons.
 
     range_start is the inclusive timestamp of the first expected completed
     minute observation. The caller selects session/calendar boundaries. An
-    explicit range requires every minute through as_of. Omission describes
-    supplied observations only, with no completeness or session claim.
+    explicit range requires every minute through as_of; both endpoints must lie
+    on the UTC minute grid. Omission describes supplied observations only, with
+    no completeness or session claim.
     """
     at = _timestamp(as_of)
     start = _timestamp(range_start) if range_start is not None else None
-    if start is not None and (start > at or (at - start).total_seconds() % 60):
-        raise ValueError("range_start must be whole minutes at or before as_of")
+    if start is not None and (start > at or start.second or start.microsecond
+                              or at.second or at.microsecond):
+        raise ValueError("bounded range endpoints must be UTC minutes, start <= as_of")
+    try:
+        windows = tuple(windows)
+    except TypeError as exc:
+        raise ValueError("windows must be an iterable of positive integer minutes") from exc
+    if (not windows or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0
+                           for n in windows) or len(set(windows)) != len(windows)):
+        raise ValueError("windows must be distinct positive integer minutes")
     prior_closes = prior_closes or {}
     normalized = {ticker: _normalize(bars, at) for ticker, bars in sorted(series.items())}
     result = {
@@ -77,7 +88,6 @@ def compute_market_geometry(series, as_of, prior_closes=None, *, windows=WINDOWS
         "instruments": {}, "relatives": {}, "gaps": [],
         "macro_regime": "unknown", "live_monitor": False,
     }
-    from datetime import timedelta
     for ticker in sorted(set(ANCHORS) | set(normalized)):
         data = normalized.get(ticker, {})
         if at not in data:
