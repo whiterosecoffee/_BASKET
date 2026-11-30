@@ -1,0 +1,230 @@
+{
+  "version": "0.1.0",
+  "observed_at": "2026-11-30",
+  "ingested_at": null,
+  "currency": "USD",
+  "status": "provisional_unweighted",
+  "sources": {
+    "market": "https://everyneo.com/neoclouds/public/",
+    "crwv": "https://investors.coreweave.com/financials/quarterly-results/",
+    "nbis": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+    "iren": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results",
+    "docn": "https://investors.digitalocean.com/news/news-details/2026/DigitalOcean-Announces-Third-Quarter-2026-Financial-Results/default.aspx",
+    "chrn": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226052998/ex99-1.htm",
+    "apld": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+    "cbrs": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073366/cbrs-20261112.htm",
+    "private": "https://datacentercensus.com/neoclouds",
+    "wyfi": "https://www.chartloom.com/neocloud-stocks"
+  },
+  "universe": [
+    {
+      "ticker": "CRWV",
+      "name": "CoreWeave",
+      "sleeve": "core",
+      "source": "https://investors.coreweave.com/financials/quarterly-results/",
+      "qualification": "core research candidate",
+      "weight": null
+    },
+    {
+      "ticker": "NBIS",
+      "name": "Nebius",
+      "sleeve": "core",
+      "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+      "qualification": "core research candidate",
+      "weight": null
+    },
+    {
+      "ticker": "IREN",
+      "name": "IREN",
+      "sleeve": "core",
+      "source": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results",
+      "qualification": "core research candidate",
+      "weight": null
+    },
+    {
+      "ticker": "WYFI",
+      "name": "WhiteFiber",
+      "sleeve": "emerging",
+      "source": "https://www.chartloom.com/neocloud-stocks",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "DOCN",
+      "name": "DigitalOcean",
+      "sleeve": "specialty",
+      "source": "https://investors.digitalocean.com/news/news-details/2026/DigitalOcean-Announces-Third-Quarter-2026-Financial-Results/default.aspx",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "CHRN",
+      "name": "ChronoScale",
+      "sleeve": "emerging",
+      "source": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226052998/ex99-1.htm",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "CBRS",
+      "name": "Cerebras",
+      "sleeve": "specialty",
+      "source": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073366/cbrs-20261112.htm",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "APLD",
+      "name": "APLD",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "CIFR",
+      "name": "CIFR",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "WULF",
+      "name": "WULF",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "CORZ",
+      "name": "CORZ",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "HUT",
+      "name": "HUT",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "GLXY",
+      "name": "GLXY",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "RIOT",
+      "name": "RIOT",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    },
+    {
+      "ticker": "CLSK",
+      "name": "CLSK",
+      "sleeve": "landlord",
+      "source": "https://everyneo.com/neoclouds/public/",
+      "qualification": "candidate; segment and ownership qualification pending",
+      "weight": null
+    }
+  ],
+  "quarter": {
+    "period_end": "2026-09-30",
+    "unit": "USD millions",
+    "observations": [
+      {
+        "ticker": "CRWV",
+        "revenue": 3700,
+        "revenue_rounded": true,
+        "yoy_pct": 168,
+        "backlog": 132500,
+        "active_power_mw_lower_bound": 1700,
+        "source": "https://investors.coreweave.com/financials/quarterly-results/",
+        "available_at": null
+      },
+      {
+        "ticker": "NBIS",
+        "revenue": 980.8,
+        "yoy_pct": 571,
+        "adjusted_ebitda": 465.8,
+        "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+        "available_at": "2026-11-12"
+      },
+      {
+        "ticker": "IREN",
+        "revenue": 228,
+        "qoq_pct": 66,
+        "ai_cloud_revenue": 200,
+        "ai_services_revenue": 135,
+        "ai_lease_revenue": 65,
+        "backlog": 20300,
+        "source": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results",
+        "available_at": "2026-11-05"
+      },
+      {
+        "ticker": "DOCN",
+        "revenue": 321,
+        "yoy_pct": 40,
+        "ai_customer_arr": 376,
+        "source": "https://investors.digitalocean.com/news/news-details/2026/DigitalOcean-Announces-Third-Quarter-2026-Financial-Results/default.aspx",
+        "available_at": "2026-11-03"
+      }
+    ]
+  },
+  "issuer_claims": [
+    {
+      "ticker": "CHRN",
+      "announced_at": "2026-11-18",
+      "contract_value_usd_m": 7500,
+      "years": 6,
+      "source": "https://www.sec.gov/Archives/edgar/data/1549084/000149315226052998/ex99-1.htm",
+      "note": "Not annual revenue or realized cash; JV economics and funding pending"
+    },
+    {
+      "ticker": "IREN",
+      "announced_at": "2026-11-05",
+      "arr_target_usd_m_lower_bound": 4000,
+      "source": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results",
+      "note": "Issuer says contracted and funded; January 2027 target may extend to February"
+    },
+    {
+      "ticker": "DOCN",
+      "announced_at": "2026-11-03",
+      "revenue_growth_floor_pct_2027": 60,
+      "source": "https://investors.digitalocean.com/news/news-details/2026/DigitalOcean-Announces-Third-Quarter-2026-Financial-Results/default.aspx"
+    }
+  ],
+  "private_watch": [
+    "Lambda",
+    "Crusoe",
+    "Nscale",
+    "Together AI"
+  ],
+  "ownership_flags": [
+    {
+      "parent": "APLD",
+      "child": "CHRN",
+      "source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+      "note": "Historical majority ownership disclosed; current stake and look-through pending"
+    }
+  ],
+  "unknowns": [
+    "live quotes and market capitalization",
+    "diluted share bridges",
+    "calendar 2026E-2030E forecasts",
+    "matched billable IT MW",
+    "current ownership",
+    "complete US listing qualification",
+    "weights and return ranking"
+  ]
+}
