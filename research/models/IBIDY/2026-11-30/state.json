@@ -1,0 +1,10 @@
+{
+  "purpose": "Preliminary IBIDY 2030 price-return screen",
+  "status": "draft",
+  "owner": "B04-335",
+  "branch": "work/335-ibidy-growth-screen",
+  "parent": "B04",
+  "feature_design": "feature-design.md",
+  "inputs": "inputs-results.json",
+  "next_action": "Verify split-adjusted quote, build calendarized cash-flow and dilution bridge, then compare against NVDA."
+}
