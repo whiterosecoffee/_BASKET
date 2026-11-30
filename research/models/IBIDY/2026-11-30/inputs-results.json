@@ -1,0 +1,96 @@
+{
+  "schema": "ibidy.screen@1",
+  "as_of": "2026-11-30",
+  "status": "preliminary",
+  "quote": {
+    "price_usd": 8.01,
+    "date": "2026-11-27",
+    "live": false,
+    "source": "https://stockanalysis.com/quote/otc/IBIDY/"
+  },
+  "fx": {
+    "jpy_per_usd": 159.49,
+    "source": "https://japanir.jp/en/company/company-4062/ir/4062-20261130-01_wp_business_update/",
+    "date": "2026-11-30",
+    "constant_scenario_basis": true
+  },
+  "adr_per_ordinary": 4,
+  "adr_source": "https://depositaryreceipts.citi.com/adr/guides/pgm_dispabook.aspx?cusip=45107P101&pageId=15&subpageID=111",
+  "guidance": {
+    "period_end": "2027-03-31",
+    "revenue_jpy": 565000000000,
+    "operating_profit_jpy": 133000000000,
+    "net_income_jpy": 89000000000,
+    "eps_jpy": 157.17,
+    "source": "https://www.ibiden.com/ir/items/gyousekishuusei2026Q2.pdf"
+  },
+  "management_target": {
+    "period_end": "2031-03-31",
+    "revenue_jpy": 1000000000000,
+    "operating_profit_jpy": 300000000000,
+    "source": "https://www.ibiden.com/ir/message/"
+  },
+  "shares_assumed": 566265826.8117325,
+  "scenarios": [
+    {
+      "name": "bear",
+      "revenue_jpy": 800000000000,
+      "margin": 0.22,
+      "net_conversion": 0.65,
+      "pe": 18,
+      "eps_usd": 0.3166738642343819,
+      "price_usd": 5.700129556218874,
+      "price_return": -0.28837333879914184
+    },
+    {
+      "name": "target",
+      "revenue_jpy": 1000000000000,
+      "margin": 0.3,
+      "net_conversion": 0.7,
+      "pe": 20,
+      "eps_usd": 0.5813069186120646,
+      "price_usd": 11.626138372241293,
+      "price_return": 0.45145298030478065
+    },
+    {
+      "name": "premium",
+      "revenue_jpy": 1000000000000,
+      "margin": 0.3,
+      "net_conversion": 0.7,
+      "pe": 30,
+      "eps_usd": 0.5813069186120646,
+      "price_usd": 17.43920755836194,
+      "price_return": 1.1771794704571712
+    },
+    {
+      "name": "upside",
+      "revenue_jpy": 1200000000000,
+      "margin": 0.32,
+      "net_conversion": 0.7,
+      "pe": 30,
+      "eps_usd": 0.7440728558234427,
+      "price_usd": 22.32218567470328,
+      "price_return": 1.7867897221851785
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-10-21",
+      "status": "announced_signed_agreement",
+      "description": "NVIDIA capacity advance and Ono 3x capacity target, ramp Q1 2028; not revenue",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout"
+    },
+    {
+      "date": "2026-11-30",
+      "status": "board_approved_planned",
+      "investment_jpy": 171500000000,
+      "description": "Ono Cell8 GPU substrate investment; ramp FY2030",
+      "source": "https://www.ibiden.com/ir/items/261130_koteshisan.pdf"
+    }
+  ],
+  "limitations": [
+    "No live quote, split-adjusted range, cash-flow or calendarization; unchanged share count and FX are assumptions",
+    "Price return only, not total return",
+    "FY2030 ends March 2031; proxy for December 2030 valuation, not exact calendar earnings"
+  ]
+}
