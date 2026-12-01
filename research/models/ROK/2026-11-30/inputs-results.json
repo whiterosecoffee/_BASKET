@@ -1,0 +1,85 @@
+{
+  "ticker": "ROK",
+  "currency": "USD",
+  "model_version": "0.1.0",
+  "basis": "fiscal year ending September; adjusted EPS; not calendarized",
+  "quote": {
+    "provider": "Massive",
+    "observed_at": "2026-11-30T16:17:44.812Z",
+    "price": 399.92,
+    "ttd_status": "point-in-time only; do not reuse as live"
+  },
+  "reported": {
+    "period_end": "2026-09-30",
+    "available_at": "2026-11-05",
+    "revenue": 8989000000,
+    "adjusted_eps": 13.42,
+    "gaap_eps": 12.54,
+    "fcf": 1701000000,
+    "enterprise_margin": 0.222,
+    "source": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000045/fy2026ex99.htm"
+  },
+  "guidance": {
+    "available_at": "2026-11-05",
+    "adjusted_eps": [
+      14.5,
+      15.5
+    ],
+    "midpoint": 15,
+    "organic_sales_growth": [
+      0.06,
+      0.09
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000045/fy2026ex99.htm"
+  },
+  "assumptions": {
+    "annual_eps_growth": 0.12,
+    "years": [
+      2028,
+      2029,
+      2030
+    ],
+    "base_exit_pe": 18,
+    "elite_conditional_pe": 20,
+    "dividends_included": false
+  },
+  "annual_eps": {
+    "2026": 13.42,
+    "2027": 15,
+    "2028": 16.8,
+    "2029": 18.816000000000003,
+    "2030": 21.073920000000005
+  },
+  "scenarios": [
+    {
+      "pe": 15,
+      "price": 316.1088000000001,
+      "return": -0.20956991398279634
+    },
+    {
+      "pe": 18,
+      "price": 379.3305600000001,
+      "return": -0.05148389677935561
+    },
+    {
+      "pe": 20,
+      "price": 421.4784000000001,
+      "return": 0.05390678135627147
+    },
+    {
+      "pe": 25,
+      "price": 526.8480000000001,
+      "return": 0.3173834766953392
+    }
+  ],
+  "sources": {
+    "sec": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000045/fy2026ex99.htm",
+    "investor_day": "https://quartr.com/events/rockwell-automation-inc-rok-investor-day-2026_o0h5n0hX",
+    "nvidia": "https://www.nvidia.com/en-us/industries/industrial-sector/partners/"
+  },
+  "limitations": [
+    "Not a full revenue/margin/dilution bridge; no consensus validation or calendarization; adjusted EPS not GAAP. No transaction costs, dividends or probability calibration. AI revenue contribution undisclosed.",
+    "No NVDA parity or membership change."
+  ],
+  "classification": "Early Adopters candidate; not Hypergrowth based on current scenarios"
+}

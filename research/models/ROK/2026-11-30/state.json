@@ -1,0 +1,12 @@
+{
+  "purpose": "FY2030 normalized share price sensitivity",
+  "status": "draft research",
+  "owner": "B04",
+  "issue": 333,
+  "branch": "work/333-rok-industrial-ai",
+  "paths": [
+    "feature-design.md",
+    "inputs-results.json"
+  ],
+  "next_action": "Rebuild EPS from segment sales, margins, interest, taxes and share count; calendarize before vETF comparison."
+}
