@@ -1,0 +1,95 @@
+{
+  "as_of": "2026-12-02",
+  "classification": "owner_assessment_not_independent_acceptance",
+  "candidates": [
+    {
+      "name": "published-admission-component",
+      "revision": "f2deb11d2ac0e7b412ca0ba0f60064113729ccb1",
+      "dimensions": {
+        "contract": {
+          "score": 3,
+          "basis": "Strict request, observation, controller and receipt contracts; reusable import, but adapter interoperability remains unqualified",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/request.schema.json"
+          ]
+        },
+        "authority": {
+          "score": 2,
+          "basis": "Pins and request hashes constrain declarations; observations are not authenticated",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/preflight.py"
+          ]
+        },
+        "ownership": {
+          "score": 2,
+          "basis": "Scope, writer and session/lease consistency checks; no atomic exclusion or OS path enforcement",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/preflight.py"
+          ]
+        },
+        "inputs": {
+          "score": 3,
+          "basis": "Readability/schema/hash/freshness negatives; collector must establish actual bytes and semantics",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/test_execution_admission.py"
+          ]
+        },
+        "recovery": {
+          "score": 2,
+          "basis": "Uncertain effects and mismatched transfers reject; durable checkpoint/schedule/replay ledger absent",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/preflight.py"
+          ]
+        },
+        "privacy": {
+          "score": 3,
+          "basis": "Sanitized source-only publication; no enforced repository-wide secret or history policy",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/README.md"
+          ]
+        },
+        "verification": {
+          "score": 3,
+          "basis": "48 focused and 10 protocol passes historically; regression failures preserved; shared CI omits focused suite",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/validation.json"
+          ]
+        },
+        "delivery": {
+          "score": 1,
+          "basis": "Published draft PR and source packet; receiving acknowledgement and operational integration remain unverified",
+          "evidence": [
+            "https://github.com/whiterosecoffee/_BASKET/blob/f2deb11d2ac0e7b412ca0ba0f60064113729ccb1/orchestration/execution_admission/task.json"
+          ]
+        }
+      },
+      "gates": {
+        "authentic_observations": {
+          "status": "unknown",
+          "evidence": [],
+          "revision": null
+        },
+        "atomic_lease": {
+          "status": "unknown",
+          "evidence": [],
+          "revision": null
+        },
+        "launch_enforcement": {
+          "status": "unknown",
+          "evidence": [],
+          "revision": null
+        },
+        "receiver_acknowledgement": {
+          "status": "unknown",
+          "evidence": [],
+          "revision": null
+        },
+        "exact_head_review": {
+          "status": "unknown",
+          "evidence": [],
+          "revision": null
+        }
+      }
+    }
+  ]
+}

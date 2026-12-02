@@ -1,0 +1,49 @@
+{
+  "schema": "admission.review_evidence@1",
+  "date": "2026-12-02",
+  "reviewed_revision": "f2deb11d2ac0e7b412ca0ba0f60064113729ccb1",
+  "implementation_files_unchanged": {
+    "observed_fixtures.json": "40265752368fa5c1f08aa2bc6c18a8e65e8f19d9a1b558b44c3a20894f010a8d",
+    "preflight.py": "089634b2b655892557771b0477037949b647192ff52da1d3638feaba03225fdd",
+    "README.md": "5a50e31cd8d63ba1d62e3edb44fb5130344e9c958137470d63bc0ecff8176ef7",
+    "receipt.schema.json": "387d425c2428b1060e9590f51fd146f345b8753f3481ceec9aae251ed3aff452",
+    "request.schema.json": "9f1d82d3515b95a7050bc64402a2ebe6253fbe9d2a555dda9e1872efe545bb53",
+    "task.json": "26db82479822688e7e7d85d55172491c0505dc802b2e64a627b1af9b5d9d3fec",
+    "test_execution_admission.py": "cfb696dd1b58987f0cad900dab9b0a221f08e9db07cefc17daa56984275e1789",
+    "validation.json": "56b4eeefa63b6d2a75910aede1f6bb034147e85adeb7f04afd55021287f448c1"
+  },
+  "checks": [
+    {
+      "suite": "review",
+      "tests": 12,
+      "result": "pass"
+    },
+    {
+      "suite": "admission",
+      "tests": 48,
+      "result": "pass"
+    },
+    {
+      "suite": "worker_protocol",
+      "tests": 10,
+      "result": "pass"
+    }
+  ],
+  "classification": "owner_executed_local_tests_not_independent_acceptance",
+  "failures": [
+    {
+      "action": "notify_parent",
+      "result": "HTTP 404 before invocation",
+      "delivery": "not_delivered"
+    }
+  ],
+  "archive": {
+    "source_preserved": true,
+    "source_implementation_parked": true,
+    "receiver_acknowledged": false,
+    "session_archived": false,
+    "can_claim_completed_transfer": false
+  },
+  "protocol_exception": "A valid basket.worker_resolution@1 requires a registered issue and numeric issue-bound branch. Prior registration was denied. Do not invent an issue or mislabel this local-candidate report as schema-compliant. Existing PR267 remains the source-review record.",
+  "next_action": "Dot/B00 reconciles existing receiver acknowledgement or explicitly records archival with unresolved transfer"
+}
