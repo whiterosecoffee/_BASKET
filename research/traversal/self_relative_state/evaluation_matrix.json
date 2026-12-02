@@ -1,0 +1,357 @@
+{
+  "format": "basket.self_relative.evaluation_research@1",
+  "status": "research_evaluation_plan_not_canonical_runtime_schema",
+  "baseline_revision": "c7baf54cd5b48746cda1813471c424014cacd8cf",
+  "objective": "Measure incremental information over existing traversal while preserving source, temporal and ownership constraints",
+  "anchors": {
+    "0": "No supporting evidence or contradicted claim",
+    "1": "Specified, unresolved",
+    "2": "Concrete reproducible mapping/check with cited evidence",
+    "3": "Same meaning reused by a second distinct service with independent evidence"
+  },
+  "score_policy": {
+    "aggregate": null,
+    "unknown_is_zero": false,
+    "hard_gates_override_scores": true,
+    "score_kind": "evidence_support_not_forecast_or_completion",
+    "old_19_of_50": "historical_subjective_diagnostic_not_comparable"
+  },
+  "evidence_dimensions": [
+    {
+      "id": "arithmetic",
+      "level": 2,
+      "evidence": [
+        "test_reference_state.py",
+        "ci:46539942121/job/142275687462"
+      ],
+      "limit": "30 synthetic tests; no real historical lift"
+    },
+    {
+      "id": "input_boundary",
+      "level": 2,
+      "evidence": [
+        "reference_state.py",
+        "ci:46539942121/job/142275687462"
+      ],
+      "limit": "Attestations and availability guard tested; real calendar, revisions and ingestion delegated"
+    },
+    {
+      "id": "canonical_custody",
+      "level": 1,
+      "evidence": [
+        "issue:148",
+        "issue:183"
+      ],
+      "limit": "Policy and partial pilots; no admitted paired daily corpus supplied here"
+    },
+    {
+      "id": "episode_definition",
+      "level": 1,
+      "evidence": [
+        "pr:145",
+        "PAIRED_REPLAY.md"
+      ],
+      "limit": "Frozen held-out episode manifest unavailable"
+    },
+    {
+      "id": "incremental_information",
+      "level": 0,
+      "evidence": [
+        "PAIRED_REPLAY.md"
+      ],
+      "limit": "Real paired experiment not run; not a negative result"
+    },
+    {
+      "id": "context_composition",
+      "level": 1,
+      "evidence": [
+        "pr:101",
+        "issue:100"
+      ],
+      "limit": "Market context component merged; completed-daily port equivalence not demonstrated for this experiment"
+    },
+    {
+      "id": "decision_utility",
+      "level": 0,
+      "evidence": [],
+      "limit": "No calibrated action utility or transaction-cost evaluation"
+    },
+    {
+      "id": "independent_conformance",
+      "level": 2,
+      "evidence": [
+        "ci:46539942121/job/142275687462"
+      ],
+      "limit": "Exact source synthetic conformance only"
+    },
+    {
+      "id": "production_composition",
+      "level": 1,
+      "evidence": [
+        "issue:103",
+        "issue:108"
+      ],
+      "limit": "Single-port architecture accepted; exact method/adoption pending"
+    },
+    {
+      "id": "independent_pickup",
+      "level": 1,
+      "evidence": [
+        "patterns:historical-receipt",
+        "patterns:root-state"
+      ],
+      "limit": "Saved source reachable; refactored route and fresh receiver qualification remain separate"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "sma30_slope5",
+      "comparison": "T1_minus_T0",
+      "arithmetic_support": 2,
+      "heldout_lift": null,
+      "decision": "first_registered_candidate",
+      "caveat": "Check algebraic redundancy with baseline recent and lagged price windows"
+    },
+    {
+      "id": "ma_distance",
+      "comparison": "T0_plus_distance",
+      "arithmetic_support": 2,
+      "heldout_lift": null,
+      "decision": "later_single_candidate",
+      "caveat": "Displacement not support"
+    },
+    {
+      "id": "atr_distance",
+      "comparison": "T0_plus_atr_distance",
+      "arithmetic_support": 2,
+      "heldout_lift": null,
+      "decision": "later_single_candidate",
+      "caveat": "Separate normalization from extra source/eligibility changes"
+    },
+    {
+      "id": "persistence",
+      "comparison": "T0_plus_persistence",
+      "arithmetic_support": 2,
+      "heldout_lift": null,
+      "decision": "later_single_candidate",
+      "caveat": "Signed consecutive count; censor at input boundary"
+    },
+    {
+      "id": "approach_velocity",
+      "comparison": "T0_plus_approach",
+      "arithmetic_support": 2,
+      "heldout_lift": null,
+      "decision": "later_single_candidate",
+      "caveat": "Price and moving-denominator drift"
+    },
+    {
+      "id": "historical_rank",
+      "comparison": "T0_distance_vs_T0_distance_plus_rank",
+      "arithmetic_support": 2,
+      "heldout_lift": null,
+      "decision": "conditional_context_only_pending_lift",
+      "caveat": "Deterministic given displacement and as-of reference CDF; historical distribution can vary"
+    },
+    {
+      "id": "market_context",
+      "comparison": "T0_vs_T0_plus_B17_daily_context",
+      "arithmetic_support": null,
+      "heldout_lift": null,
+      "decision": "reuse_B17_not_B06_implementation",
+      "caveat": "Simple spread is not beta-neutral alpha"
+    }
+  ],
+  "hard_gates": [
+    {
+      "id": "G_SOURCE",
+      "owner": "B00/B02 #148/#183",
+      "pass": null,
+      "required": "Approved resolver, immutable source/revision/adjustment/calendar/availability/ingestion manifest"
+    },
+    {
+      "id": "G_METHOD",
+      "owner": "B00 #103",
+      "pass": null,
+      "required": "Exact method ruling and approved error/null contract"
+    },
+    {
+      "id": "G_EPISODES",
+      "owner": "B06 #144",
+      "pass": null,
+      "required": "Frozen episode IDs, labels, onset/resolution clocks and independent holdout"
+    },
+    {
+      "id": "G_PAIR",
+      "owner": "B07 #93",
+      "pass": null,
+      "required": "Identical cohorts, splits, alert budget, thresholds policy and costs where applicable"
+    },
+    {
+      "id": "G_COMPOSITION",
+      "owner": "B06 #108/B01 #98",
+      "pass": null,
+      "required": "Actual approved source-to-output composed replay, exact-head independent evidence"
+    },
+    {
+      "id": "G_RELEASE",
+      "owner": "B00/user",
+      "pass": false,
+      "required": "Explicit merge/disposition and applicable main validation"
+    }
+  ],
+  "comparison_plan": {
+    "primary": "T0_existing_traversal_vs_T1_same_traversal_plus_only_sma30_slope5",
+    "secondary": "M0-M5 descriptive ladder; not substitute for paired primary",
+    "controls": [
+      "baseline_momentum_or_exact_reconstruction_if_baseline_inputs_support_it",
+      "same_data_vintage_and_adjustment",
+      "same_eligible_event_ids",
+      "distance_plus_reference_distribution_for_rank"
+    ],
+    "selection": "train_only; register primary horizon, metric, effect threshold, coverage and candidate count before viewing holdout",
+    "uncertainty": "paired contiguous-date blocks with complete episode clusters and purged crossing outcomes",
+    "primary_horizon_sessions": null,
+    "primary_metric": null,
+    "min_independent_episodes": null,
+    "min_useful_effect": null,
+    "alert_budget": null,
+    "empirical_result": "not_run",
+    "promotion_rule": "All applicable gates pass plus held-out gain and uncertainty meet predeclared criterion; otherwise maintain/defer/reject without extrapolated probability"
+  },
+  "discriminating_cases": [
+    {
+      "id": "C01",
+      "question": "SMA slope vs recent momentum",
+      "input": "Same recent five closes with different five leaving the N-session window",
+      "expected": "Attribute slope difference to full rolling-window identity; do not call it new information if baseline reconstructs it",
+      "evidence_status": "designed_no_new_execution"
+    },
+    {
+      "id": "C02",
+      "question": "Rank vs probability",
+      "input": "Equal distance with different strictly prior distributions",
+      "expected": "Different rarity may be valid; future outcome probability remains unknown",
+      "evidence_status": "designed_no_new_execution"
+    },
+    {
+      "id": "C03",
+      "question": "Current included in rank",
+      "input": "451 prior/available bars versus 452; final non-tied spike",
+      "expected": "Warmup null and strictly prior rank as existing tests prescribe",
+      "evidence_status": "existing_synthetic_suite"
+    },
+    {
+      "id": "C04",
+      "question": "Source revision lookahead",
+      "input": "Correction available after decision as_of",
+      "expected": "Earlier replay unchanged; later revision new manifest",
+      "evidence_status": "owner_integration_pending"
+    },
+    {
+      "id": "C05",
+      "question": "Hidden session gap",
+      "input": "Missing exchange session not represented in rows",
+      "expected": "B02 calendar-qualified reader rejects; oracle attestation alone does not detect it",
+      "evidence_status": "owner_integration_pending"
+    },
+    {
+      "id": "C06",
+      "question": "Interior excluded row",
+      "input": "Unavailable/incomplete row followed by eligible row",
+      "expected": "Reject history compression",
+      "evidence_status": "existing_synthetic_suite"
+    },
+    {
+      "id": "C07",
+      "question": "Cohort attrition confound",
+      "input": "Candidate lacks long history for some events",
+      "expected": "Report full eligibility flow and paired common cohort; no comparison of disjoint denominators",
+      "evidence_status": "designed_no_new_execution"
+    },
+    {
+      "id": "C08",
+      "question": "Censored outcomes",
+      "input": "Horizon crosses dataset end or ordering ambiguous",
+      "expected": "Retain censored/ambiguous counts; never label zero loss or false failure",
+      "evidence_status": "owner_integration_pending"
+    },
+    {
+      "id": "C09",
+      "question": "Five hundred session cap",
+      "input": "500 eligible plus excluded tail versus 501 eligible",
+      "expected": "Accept 500; reject 501 without silent trimming",
+      "evidence_status": "existing_synthetic_suite"
+    },
+    {
+      "id": "C10",
+      "question": "Changing threshold/test-set choice",
+      "input": "Threshold chosen after NVDA example",
+      "expected": "Exploratory label; freeze new independent validation before promotion",
+      "evidence_status": "designed_no_new_execution"
+    },
+    {
+      "id": "C11",
+      "question": "Independent comparison coverage",
+      "input": "4 of 5 evaluator inputs empty",
+      "expected": "Unratable cases, not zero scores or invented causes; source coverage required",
+      "evidence_status": "published_W0_curation2_report_not_domain_market_test"
+    },
+    {
+      "id": "C12",
+      "question": "Missing or delayed owner receipt",
+      "input": "Reported active ref initially absent then published",
+      "expected": "Reconcile terminal result before retry; do not duplicate owner",
+      "evidence_status": "published_loop_readback_PR117"
+    }
+  ],
+  "required_result_fields": [
+    "experiment_id",
+    "code_revision",
+    "method_revision",
+    "source_manifest",
+    "availability_policy",
+    "adjustment_basis",
+    "calendar",
+    "episode_manifest",
+    "training_cutoff",
+    "holdout_range",
+    "horizon",
+    "eligibility_flow",
+    "class_counts",
+    "baseline_metrics",
+    "candidate_metrics",
+    "paired_delta",
+    "uncertainty",
+    "exclusions",
+    "censored",
+    "candidate_tests_count",
+    "decision",
+    "falsifier",
+    "owner_receipts"
+  ],
+  "prototype_record": {
+    "experiment_id": null,
+    "code_revision": "c7baf54cd5b48746cda1813471c424014cacd8cf",
+    "method_revision": null,
+    "source_manifest": null,
+    "availability_policy": null,
+    "adjustment_basis": null,
+    "calendar": null,
+    "episode_manifest": null,
+    "training_cutoff": null,
+    "holdout_range": null,
+    "horizon": null,
+    "eligibility_flow": null,
+    "class_counts": null,
+    "baseline_metrics": null,
+    "candidate_metrics": null,
+    "paired_delta": null,
+    "uncertainty": null,
+    "exclusions": null,
+    "censored": null,
+    "candidate_tests_count": null,
+    "decision": "blocked_missing_inputs",
+    "falsifier": "No robust held-out gain at matched alert budget",
+    "owner_receipts": []
+  }
+}
