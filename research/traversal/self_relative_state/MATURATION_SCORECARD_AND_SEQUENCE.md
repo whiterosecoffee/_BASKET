@@ -1,5 +1,7 @@
 # _BASKET B06 #154 — Maturation assessment, evidence-gated delivery plan and executed upgrades
 
+> Historical planning diagnostic. The 19/50 and 0–5 tables below are retained as dated subjective assessments, not current acceptance or performance scores. Use [EVALUATION_FRAMEWORK.md](EVALUATION_FRAMEWORK.md) and [evaluation_matrix.json](evaluation_matrix.json) for the current evidence-support vector, hard gates and candidate comparison. These scales are not numerically interchangeable. Exact-source conformance has since reached 30 independently hosted cases at c7baf54; this does not raise empirical-lift or deployment evidence.
+
 **Current scope:** B06 research/reference only, issue #154, existing branch `work/154-self-relative-historical-state`, draft PR #160. This report does not supersede B00 shared contracts, B02 ingestion, B07 calibration or B01 CI. No merge authorization.
 
 ## Scope and evaluation target

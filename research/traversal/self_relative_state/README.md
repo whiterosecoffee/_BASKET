@@ -10,7 +10,7 @@ Issue [#154](https://github.com/whiterosecoffee/_BASKET/issues/154) · Spark B06
 - Proposed interface is an experimental research shape, not an approved cross-domain schema.
 - This directory now includes research documents, a nonproduction reference calculator and synthetic conformance tests. No material here is a live trading recommendation. The synthetic fixtures do not establish historical classification lift.
 
-## Live draft PR collision review (read-only inspection)
+## Capability reuse inventory (dated source descriptions; refresh status before writes)
 | Source | Verified feature / claim | Avoid duplication |
 |---|---|---|
 | [B06 PR #109](https://github.com/whiterosecoffee/_BASKET/pull/109), `engines/traversal/metrics.py` | Completed-bar intraday observed 5/15/60/390m ranges, velocity, turnover, directional/path efficiency, explicit missing estimates | Do not reimplement these intraday primitives |
@@ -30,3 +30,10 @@ Issue [#154](https://github.com/whiterosecoffee/_BASKET/issues/154) · Spark B06
 B06 owns only this research subtree. B00 owns shared contracts/registry and resolver arbitration; B02 owns observations, corporate-action adjustments and point-in-time data; B17 owns market context; B07 owns outcome calibration; B01 owns independent integration validation. Existing handoffs take precedence: #148 for ticker migration, #93 for B07 ledger, #100 for B17 context. New cross-domain requirements must be added as targeted linked handoffs, not assumed permissions.
 
 See [RESEARCH_CONTRACT.md](RESEARCH_CONTRACT.md), [VALIDATION_AND_HANDOFF.md](VALIDATION_AND_HANDOFF.md), [PAIRED_REPLAY.md](PAIRED_REPLAY.md), [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md), [MATURATION_SCORECARD_AND_SEQUENCE.md](MATURATION_SCORECARD_AND_SEQUENCE.md), [reference_state.py](reference_state.py), [test_reference_state.py](test_reference_state.py) and [ORCHESTRATOR_HANDOFF.md](ORCHESTRATOR_HANDOFF.md).
+
+
+## Current evaluation entry point
+
+Read [EVALUATION_FRAMEWORK.md](EVALUATION_FRAMEWORK.md) for the integrated concept review, evidence scoring matrix, paired comparison, failure cases and complete task-scoped research instructions. [evaluation_matrix.json](evaluation_matrix.json) is a research worksheet with ten evidence dimensions, seven candidates, twelve discriminating cases and explicit unknown empirical fields; it is not a canonical runtime schema or trading score. [DOT_RECEIVER_PACKET.md](DOT_RECEIVER_PACKET.md) routes reusable insights to the existing owners.
+
+Source baseline for this formalization: `c7baf54cd5b48746cda1813471c424014cacd8cf`; 30 independently hosted synthetic tests, zero skips. PR109 metrics and PR101 context are merged; PR145, PR150 and PR99 remain draft/unmerged at review. Real paired replay, daily context qualification, exact-method ruling and production/main integration remain separate gates. Historical documents and their counts/scores are preserved as dated evidence.

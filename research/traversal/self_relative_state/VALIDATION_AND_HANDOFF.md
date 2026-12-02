@@ -27,7 +27,7 @@ Issue #154; B06 research-only branch. **Status at authorship: unexecuted empiric
 - PR #150 owns `engines/traversal/market_geometry/**`.
 - PR #101 owns `engines/composites/market_context/**`; PR #99 owns `research/CRWV/trading-tool/**`.
 - PR #147 establishes only proposed `_TICKERS` identity scope, not migrated historical bars; issue #148 is the existing migration handoff.
-- This branch exclusively writes new `research/traversal/self_relative_state/**`; no code/shared schema/data/runtime/CI edits.
+- This branch exclusively writes `research/traversal/self_relative_state/**`, including its nonproduction reference and synthetic tests; no shared schema/data/runtime/CI or production-engine edits.
 
 ## Extension handoff matrix (reuse existing issues; no duplicate issues)
 | Receiver | Existing issue / PR | Target owner's precise request | Completion evidence |
@@ -47,7 +47,7 @@ Issue #154; B06 research-only branch. **Status at authorship: unexecuted empiric
 ## Known blockers
 1. Canonical `_TICKERS` resolver and data migration #148 not verified complete.
 2. Adequate point-in-time daily history (especially young CRWV) not yet proven for specified horizons.
-3. Independent exact-head CI and held-out incremental empirical tests not executed for this research.
+3. Exact-source synthetic conformance is independently verified: 30 tests, zero failures/errors/skips at c7baf54 (run 46539942121, daily-state job 142275687462). Composed canonical-source integration and held-out empirical evaluation remain unexecuted for this research.
 4. B00 must approve any eventual shared schema; this branch claims no production implementation.
 
 ## Research acceptance checklist
@@ -56,4 +56,10 @@ Issue #154; B06 research-only branch. **Status at authorship: unexecuted empiric
 - [x] Fail-closed insufficient-history semantics, look-ahead and survivorship caveats specified.
 - [x] Cross-domain handoffs and receiver prompt provided.
 - [ ] Actual source-corpus replay and M0–M5 held-out results (assigned downstream).
-- [ ] Independent CI/evidence and B00 production contract acceptance (assigned downstream).
+- [x] Independent exact-source synthetic conformance (30 cases at c7baf54; not composed-source acceptance).
+- [ ] B00 exact-method/production contract acceptance and B01 composed integration (assigned downstream).
+
+
+## Controlling evaluation clarification
+
+[EVALUATION_FRAMEWORK.md](EVALUATION_FRAMEWORK.md) and [evaluation_matrix.json](evaluation_matrix.json) now formalize the comparison and scoring gates. T0 traversal-only versus T1 same traversal plus only SMA30 five-session slope controls the incremental claim. M0–M5 remains a supplementary descriptive ladder. Required primary metric, horizon, useful-effect threshold, episode support and alert budget must be preregistered; their currently null worksheet values are blockers, not permission to select them after holdout inspection. Retain censored/ambiguous events and exclusions in the eligibility ledger.
