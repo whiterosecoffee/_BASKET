@@ -1,0 +1,86 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "lineage",
+  "kind": "lineage",
+  "title": "Verified influence versus analytical relationships",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "fisher-1930",
+    "buffett-2020",
+    "buffett-2017",
+    "myers-1984",
+    "myers-2003",
+    "thorp-2011",
+    "busseti-2016",
+    "kettle-2016",
+    "skos-2009"
+  ],
+  "content": {
+    "edges": [
+      {
+        "from": "fisher-1930",
+        "to": "buffett-2020",
+        "relation": "analytical_parallel",
+        "basis": "Alternative returns and financing cost; no evidence of personal influence"
+      },
+      {
+        "from": "buffett-2017",
+        "to": "buffett-2020",
+        "relation": "related",
+        "basis": "Same speaker, distinct financial settings"
+      },
+      {
+        "from": "myers-1984",
+        "to": "myers-2003",
+        "relation": "same_author_later_review",
+        "basis": "Earlier capital structure puzzle and later survey; no claim of specific derivation"
+      },
+      {
+        "from": "thorp-2011",
+        "to": "busseti-2016",
+        "relation": "related",
+        "basis": "Both study Kelly growth; direct influence not established"
+      },
+      {
+        "from": "kettle-2016",
+        "to": "tactics",
+        "relation": "supports_alternative",
+        "basis": "Repayment concentration research motivates behavioral comparison"
+      },
+      {
+        "from": "busseti-2016",
+        "to": "strategy",
+        "relation": "supports_analytical_extension",
+        "basis": "Explicit tradeoff between growth and drawdown in a modeled setting"
+      }
+    ],
+    "frontier": [
+      {
+        "concept": "Kelly 1956",
+        "status": "planned_primary_source_verification",
+        "lead": "Thorp explicitly attributes his method to Kelly's 1956 paper."
+      },
+      {
+        "concept": "Bernoulli logarithmic utility / Shannon information theory",
+        "status": "planned",
+        "lead": "Trace historical source and citation chain separately."
+      },
+      {
+        "concept": "Graham margin of safety / Buffett",
+        "status": "planned",
+        "lead": "Verify primary historical lineage."
+      },
+      {
+        "concept": "Modigliani–Miller capital structure / Myers extensions",
+        "status": "planned",
+        "lead": "Qualify primary papers and explicit citation links."
+      },
+      {
+        "concept": "Modern behavioral and household-finance replications",
+        "status": "planned",
+        "lead": "Find citations to Kettle et al. and distinguish replications from applications."
+      }
+    ]
+  }
+}
