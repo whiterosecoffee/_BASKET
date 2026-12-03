@@ -1,0 +1,44 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "methods",
+  "kind": "method",
+  "title": "Common-horizon comparison",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "fisher-1930",
+    "buffett-2020",
+    "busseti-2016"
+  ],
+  "content": {
+    "inputs": [
+      "cash_available_usd",
+      "liquidity_floor_usd",
+      "contractual_cashflows",
+      "fees",
+      "tax_treatment",
+      "investment_scenarios",
+      "horizon",
+      "scenario_provenance"
+    ],
+    "steps": [
+      "Reject missing cashflow timing or invalid units.",
+      "Reserve mandatory liquidity and obligations.",
+      "Model remaining debt cashflows with and without payment.",
+      "Model comparable alternatives and costs.",
+      "Compare net terminal wealth and downside under aligned scenarios; no probabilities unless independently calibrated.",
+      "Reject options violating constraints; record alternatives and falsifiers."
+    ],
+    "outputs": [
+      "incremental_net_wealth_usd",
+      "downside_scenarios",
+      "constraint_violations",
+      "assumptions",
+      "decision_status"
+    ],
+    "related": [
+      "formulas",
+      "strategy"
+    ]
+  }
+}
