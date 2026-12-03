@@ -1,0 +1,52 @@
+{
+  "as_of": "2026-12-03",
+  "status": "research_proposals_not_canonical_edges",
+  "relationships": [
+    {
+      "from": "NVDA",
+      "to": "BABA",
+      "type": "announced_technical_collaboration",
+      "product": "Vera CPU",
+      "evidence_date": "2026-03-16",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai",
+      "qualification": "Announcement not proof of delivered chips, license or revenue."
+    },
+    {
+      "from": "BABA",
+      "to": "NVDA",
+      "type": "software_ecosystem",
+      "product": "NIM",
+      "evidence_date": "2026-09-07",
+      "source": "https://www.alibabacloud.com/help/en/pai/nim-model-usage-guidelines",
+      "qualification": "Documentation establishes software partner status, not current accelerator shipments."
+    },
+    {
+      "from": "NVDA",
+      "to": "Lenovo",
+      "type": "announced_manufacturing_adoption",
+      "product": "Vera CPU",
+      "evidence_date": "2026-03-16",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai",
+      "qualification": "No shipment volume or China destination inferred."
+    },
+    {
+      "from": "AMD",
+      "to": "THATIC",
+      "type": "historical_ip_licensing_joint_venture",
+      "evidence_date": "2025-02-05",
+      "source": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000012/amd-20241228.htm",
+      "qualification": "Historical 2016 arrangement; legal mapping to listed Hygon and current restrictions require verification."
+    },
+    {
+      "from": "Zhongji InnoLight / Eoptolink",
+      "to": "NVDA / GOOGL / AMZN",
+      "type": "reported_supply_chain_association",
+      "evidence_date": "2026-06-08",
+      "source": "https://english.scio.gov.cn/m/in-depth/2026-06/08/content_118536238.html",
+      "qualification": "Government media reports group-level association; exact bilateral edges, current contracts and revenue unverified.",
+      "corroboration": "https://www.trifactadata.com/insights/china-optical-module-makers-ai-filings"
+    }
+  ],
+  "owner": "B05",
+  "policy": "Separate customer, supplier, JV, license, investment, interoperability, substitution and mere competition. No canonical mutation; require dated bilateral evidence and entity identity."
+}
