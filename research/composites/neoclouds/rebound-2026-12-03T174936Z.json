@@ -1,0 +1,547 @@
+{
+  "schema": "basket.neocloud_rebound_research@0.1",
+  "version": "0.1.2",
+  "parent_snapshot": "snapshot-2026-12-03.json",
+  "as_of": "2026-12-03T17:49:37Z",
+  "observed_at": "2026-12-03T17:49:37Z",
+  "ingested_at": null,
+  "currency": "USD",
+  "status": "historical_as_of_research_provisional",
+  "market_source": {
+    "provider": "Massive",
+    "daily_endpoint": "/v2/aggs/ticker/{ticker}/range/1/day/2025-12-03/2026-12-02",
+    "daily_params": {
+      "adjusted": true,
+      "sort": "asc",
+      "limit": 500
+    },
+    "sessions_per_ticker": 251,
+    "snapshot_endpoint": "/v2/snapshot/locale/us/markets/stocks/tickers",
+    "snapshot_tickers": [
+      "CRWV",
+      "NBIS",
+      "IREN",
+      "NVDA",
+      "QQQ"
+    ],
+    "adjustment": "split adjusted daily bars, price returns not dividend adjusted; live trade quotes",
+    "data_custody": "derived anchor values and calculations only; raw vendor histories not committed; authoritative local ticker archive not available in this session; no append claim",
+    "ttd": "intraday snapshot immutable historical after capture; refresh before current-use decision"
+  },
+  "fundamental_sources": {
+    "prior_snapshot_blob": "ecd0fc09a5b91d15c963968d1de08c4bbd02034f",
+    "consensus": "https://stockanalysis.com/stocks/{ticker}/forecast/",
+    "class": "secondary analyst consensus and prior EV/shares, reprice only; no refreshed debt/issuance reconciliation"
+  },
+  "rows": [
+    {
+      "ticker": "CRWV",
+      "price": 56.6666,
+      "quote_at": "2026-12-03T17:49:36.576Z",
+      "high": 138.25,
+      "high_date": "2026-05-06",
+      "low": 37.4,
+      "low_date": "2026-11-25",
+      "close_high": 137.98,
+      "close_high_date": "2026-05-06",
+      "close_low": 39.51,
+      "close_low_date": "2026-11-20",
+      "oct_high": 93.21,
+      "oct_high_date": "2026-10-06",
+      "today_high": 56.93,
+      "today_low": 51.5301,
+      "ma20": 48.37325,
+      "ma50": 62.9528,
+      "ma200": 86.345925,
+      "prev_close": 52.11,
+      "nov25": 42.57,
+      "nov30": 47.96,
+      "target": 112.67,
+      "target_low": 39,
+      "target_high": 268,
+      "estimate_source_date": "2026-11-25",
+      "compression": -0.7294755877034358,
+      "rebound": 0.5151497326203209,
+      "drawdown": -0.5901150090415913,
+      "repair": 0.1910421417947447,
+      "log_repair": 0.31781896326241105,
+      "headroom": 1.4397087525985324,
+      "retest_downside": -0.3399992235284983,
+      "oct_repair": 0.34521770292062365,
+      "close_low_rebound": 0.43423437104530516,
+      "return_today": 0.08744194972174246,
+      "return_nov25_close": 0.33113929997650926,
+      "return_nov30_close": 0.18153878231859877,
+      "ma20_distance": 0.17144496183324476,
+      "ma50_distance": -0.09985576495406079,
+      "ma200_distance": -0.34372583303728566,
+      "normalized_path": [
+        {
+          "date": "2026-11-25",
+          "index": 113.82352941176471,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-11-27",
+          "index": 118.04812834224599,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-11-30",
+          "index": 128.23529411764707,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-01",
+          "index": 136.44385026737967,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-02",
+          "index": 139.33155080213905,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-03",
+          "index": 151.5149732620321,
+          "kind": "intraday_quote"
+        }
+      ],
+      "first_threshold_close": [
+        {
+          "threshold_pct": 10,
+          "date": "2026-11-25",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 20,
+          "date": "2026-11-30",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 30,
+          "date": "2026-12-01",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 40,
+          "date": null,
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 50,
+          "date": null,
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        }
+      ],
+      "repair_levels": [
+        {
+          "fraction": 0.25,
+          "price": 62.6125
+        },
+        {
+          "fraction": 0.5,
+          "price": 87.82499999999999
+        },
+        {
+          "fraction": 1,
+          "price": 138.25
+        }
+      ],
+      "valuation": {
+        "shares_m": 556.13,
+        "prior_ev_b": 89.61,
+        "prior_cap_b": 28.98,
+        "cap_b": 31.513996258000002,
+        "estimated_ev_b": 92.143996258,
+        "method": "current P times prior share count; hold non-equity EV bridge constant, not fresh capital-structure reconciliation",
+        "consensus": [
+          {
+            "period_end": "2026-12-31",
+            "revenue_b": 13.11,
+            "eps": -3.75
+          },
+          {
+            "period_end": "2027-12-31",
+            "revenue_b": 27.15,
+            "eps": -1.78
+          }
+        ],
+        "consensus_source": "https://stockanalysis.com/stocks/crwv/forecast/",
+        "following_fy_ps": 1.160736510423573,
+        "following_fy_ev_sales": 3.3938856816942913,
+        "consensus_target_upside": 0.9882964568193608,
+        "consensus_target_low_return": -0.3117638961928191,
+        "consensus_target_high_return": 3.729417328726269,
+        "required_2030_price": 198.3331,
+        "required_2030_eps": 7.933324,
+        "required_2030_net_income_b": 5.514949345149999,
+        "terminal_pe": 25,
+        "share_growth": 0.25,
+        "price_return_hurdle": 2.5,
+        "dividends": "excluded from illustrative price-only hurdle; include in actual total return model"
+      }
+    },
+    {
+      "ticker": "NBIS",
+      "price": 115.92,
+      "quote_at": "2026-12-03T17:49:36.785Z",
+      "high": 299.86,
+      "high_date": "2026-06-22",
+      "low": 75.6001,
+      "low_date": "2026-11-25",
+      "close_high": 286.69,
+      "close_high_date": "2026-06-18",
+      "close_low": 81.31,
+      "close_low_date": "2026-11-20",
+      "oct_high": 255.1,
+      "oct_high_date": "2026-10-06",
+      "today_high": 116.9299,
+      "today_low": 102.6,
+      "ma20": 111.26225,
+      "ma50": 163.7292,
+      "ma200": 179.828525,
+      "prev_close": 102.32,
+      "nov25": 84.99,
+      "nov30": 95.33,
+      "target": 231.6,
+      "target_low": 84,
+      "target_high": 380,
+      "estimate_source_date": "2026-11-23",
+      "compression": -0.7478820116054159,
+      "rebound": 0.5333313051173214,
+      "drawdown": -0.6134195958113786,
+      "repair": 0.17979094791355923,
+      "log_repair": 0.3102225796745441,
+      "headroom": 1.5867839889579023,
+      "retest_downside": -0.34782522429261564,
+      "oct_repair": 0.224623523467144,
+      "close_low_rebound": 0.4256549009961874,
+      "return_today": 0.13291634089132143,
+      "return_nov25_close": 0.3639251676667845,
+      "return_nov30_close": 0.21598657295709645,
+      "ma20_distance": 0.04186280611797799,
+      "ma50_distance": -0.2920016710519565,
+      "ma200_distance": -0.355385915554832,
+      "normalized_path": [
+        {
+          "date": "2026-11-25",
+          "index": 112.42048621628808,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-11-27",
+          "index": 118.33317680796719,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-11-30",
+          "index": 126.09771680196191,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-01",
+          "index": 137.08976575427812,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-02",
+          "index": 135.34373631780912,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-03",
+          "index": 153.33313051173212,
+          "kind": "intraday_quote"
+        }
+      ],
+      "first_threshold_close": [
+        {
+          "threshold_pct": 10,
+          "date": "2026-11-25",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 20,
+          "date": "2026-11-30",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 30,
+          "date": "2026-12-01",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 40,
+          "date": null,
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 50,
+          "date": null,
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        }
+      ],
+      "repair_levels": [
+        {
+          "fraction": 0.25,
+          "price": 131.665075
+        },
+        {
+          "fraction": 0.5,
+          "price": 187.73005
+        },
+        {
+          "fraction": 1,
+          "price": 299.86
+        }
+      ],
+      "valuation": {
+        "shares_m": 292.9,
+        "prior_ev_b": 38.64,
+        "prior_cap_b": 29.97,
+        "cap_b": 33.952968,
+        "estimated_ev_b": 42.622968,
+        "method": "current P times prior share count; hold non-equity EV bridge constant, not fresh capital-structure reconciliation",
+        "consensus": [
+          {
+            "period_end": "2026-12-31",
+            "revenue_b": 3.15,
+            "eps": -1.12
+          },
+          {
+            "period_end": "2027-12-31",
+            "revenue_b": 12.34,
+            "eps": -2.91
+          }
+        ],
+        "consensus_source": "https://stockanalysis.com/stocks/nbis/forecast/",
+        "following_fy_ps": 2.751456077795786,
+        "following_fy_ev_sales": 3.454049270664506,
+        "consensus_target_upside": 0.9979296066252588,
+        "consensus_target_low_return": -0.2753623188405797,
+        "consensus_target_high_return": 2.2781228433402347,
+        "required_2030_price": 405.72,
+        "required_2030_eps": 16.2288,
+        "required_2030_net_income_b": 5.941769399999999,
+        "terminal_pe": 25,
+        "share_growth": 0.25,
+        "price_return_hurdle": 2.5,
+        "dividends": "excluded from illustrative price-only hurdle; include in actual total return model"
+      }
+    },
+    {
+      "ticker": "IREN",
+      "price": 16.8399,
+      "quote_at": "2026-12-03T17:49:36.933Z",
+      "high": 70.7066,
+      "high_date": "2026-06-03",
+      "low": 11.3429,
+      "low_date": "2026-11-25",
+      "close_high": 67.84,
+      "close_high_date": "2026-05-27",
+      "close_low": 11.82,
+      "close_low_date": "2026-11-20",
+      "oct_high": 43.91,
+      "oct_high_date": "2026-10-02",
+      "today_high": 17.17,
+      "today_low": 15.62,
+      "ma20": 16.78275,
+      "ma50": 26.7851,
+      "ma200": 40.748675,
+      "prev_close": 16.26,
+      "nov25": 12.85,
+      "nov30": 14.89,
+      "target": 52,
+      "target_low": 23,
+      "target_high": 80,
+      "estimate_source_date": "2026-12-01",
+      "compression": -0.8395779177615668,
+      "rebound": 0.48462033518765035,
+      "drawdown": -0.7618341144956765,
+      "repair": 0.0925986756216341,
+      "log_repair": 0.21594018275295165,
+      "headroom": 3.1987541493714327,
+      "retest_downside": -0.3264271165505733,
+      "oct_repair": 0.16878997515897948,
+      "close_low_rebound": 0.4246954314720812,
+      "return_today": 0.035664206642066265,
+      "return_nov25_close": 0.31049805447470824,
+      "return_nov30_close": 0.13095366017461374,
+      "ma20_distance": 0.0034052822094114976,
+      "ma50_distance": -0.37129598172118083,
+      "ma200_distance": -0.5867374828752101,
+      "normalized_path": [
+        {
+          "date": "2026-11-25",
+          "index": 113.28672561690573,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-11-27",
+          "index": 119.98695219035696,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-11-30",
+          "index": 131.2715443140643,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-01",
+          "index": 139.11786227507957,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-02",
+          "index": 143.34958432146985,
+          "kind": "completed_close"
+        },
+        {
+          "date": "2026-12-03",
+          "index": 148.46203351876505,
+          "kind": "intraday_quote"
+        }
+      ],
+      "first_threshold_close": [
+        {
+          "threshold_pct": 10,
+          "date": "2026-11-25",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 20,
+          "date": "2026-11-30",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 30,
+          "date": "2026-11-30",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 40,
+          "date": "2026-12-02",
+          "intraday_met": true,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        },
+        {
+          "threshold_pct": 50,
+          "date": null,
+          "intraday_met": false,
+          "note": "retrospective episode; same-day close follows observed low; current quote not a close"
+        }
+      ],
+      "repair_levels": [
+        {
+          "fraction": 0.25,
+          "price": 26.183825
+        },
+        {
+          "fraction": 0.5,
+          "price": 41.02475
+        },
+        {
+          "fraction": 1,
+          "price": 70.7066
+        }
+      ],
+      "valuation": {
+        "shares_m": 424.36,
+        "prior_ev_b": 13.59,
+        "prior_cap_b": 6.9,
+        "cap_b": 7.146179964,
+        "estimated_ev_b": 13.836179964000001,
+        "method": "current P times prior share count; hold non-equity EV bridge constant, not fresh capital-structure reconciliation",
+        "consensus": [
+          {
+            "period_end": "2027-06-30",
+            "revenue_b": 2.32,
+            "eps": -1.66
+          },
+          {
+            "period_end": "2028-06-30",
+            "revenue_b": 7.12,
+            "eps": 0.27
+          }
+        ],
+        "consensus_source": "https://stockanalysis.com/stocks/iren/forecast/",
+        "following_fy_ps": 1.003676961235955,
+        "following_fy_ev_sales": 1.9432837028089889,
+        "consensus_target_upside": 2.0879043224722236,
+        "consensus_target_low_return": 0.3658038349396373,
+        "consensus_target_high_return": 3.750622034572652,
+        "required_2030_price": 58.93965,
+        "required_2030_eps": 2.357586,
+        "required_2030_net_income_b": 1.2505814937,
+        "terminal_pe": 25,
+        "share_growth": 0.25,
+        "price_return_hurdle": 2.5,
+        "dividends": "excluded from illustrative price-only hurdle; include in actual total return model"
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "ticker": "NVDA",
+      "price": 151.4551,
+      "quote_at": "2026-12-03T17:49:36.869Z",
+      "nov25_close": 149.3,
+      "nov20_close": 125.53,
+      "nov30_close": 152.55,
+      "return_nov25_close": 0.01443469524447405
+    },
+    {
+      "ticker": "QQQ",
+      "price": 674.7,
+      "quote_at": "2026-12-03T17:49:35.953Z",
+      "nov25_close": 633.93,
+      "nov20_close": 608.45,
+      "nov30_close": 658.15,
+      "return_nov25_close": 0.06431309450570266
+    }
+  ],
+  "leadership": {
+    "first_30_pct_close": "IREN Nov30; CRWV/NBIS Dec1",
+    "first_40_pct_close": "IREN Dec2; CRWV/NBIS first observed above threshold in Dec3 snapshot; no exact crossing time known",
+    "current_rebound_order": [
+      "NBIS",
+      "CRWV",
+      "IREN"
+    ],
+    "current_range_repair_order": [
+      "CRWV",
+      "NBIS",
+      "IREN"
+    ],
+    "initial_close_trough": "Nov20 all three",
+    "lower_intraday_low": "Nov25 all three; distinct from closing trough; Nov23 bounce failed to prevent lower intraday low",
+    "rank_basis": "retrospective anchors only; not a realizable entry at the low"
+  },
+  "checks": {
+    "author_arithmetic": 8,
+    "passed": 8,
+    "independent_replay": false
+  },
+  "unknowns": [
+    "no timestamp of exact low or threshold cross within session",
+    "only core sleeve refreshed",
+    "IREN FY2028 vs peers CY2027 not matched period",
+    "no point-in-time estimate revision path at historic anchors",
+    "no tested timing edge",
+    "current shares and debt not reconciled"
+  ]
+}
