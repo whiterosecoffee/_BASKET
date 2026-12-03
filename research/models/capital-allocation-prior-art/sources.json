@@ -1,0 +1,111 @@
+{
+  "as_of": "2026-12-03",
+  "sources": {
+    "buffett-2020": {
+      "authors": [
+        "Warren Buffett"
+      ],
+      "year": 2020,
+      "title": "Berkshire Hathaway annual meeting Q&A, question 32",
+      "url": "https://buffett.cnbc.com/video/2020/05/04/berkshire-hathaway-annual-meeting-qa---may-02-2020.html",
+      "class": "primary_transcript",
+      "coverage": "Relevant question and answer read"
+    },
+    "buffett-2017": {
+      "authors": [
+        "Warren Buffett"
+      ],
+      "year": 2018,
+      "title": "2017 shareholder letter",
+      "url": "https://buffett-letters.com/en/02-letters/berkshire/2017-Shareholder-Letter",
+      "class": "reproduced_primary_letter",
+      "coverage": "Leverage and reinvestment sections"
+    },
+    "fisher-1930": {
+      "authors": [
+        "Irving Fisher"
+      ],
+      "year": 1930,
+      "title": "The Theory of Interest",
+      "url": "https://www.econlib.org/library/YPDBooks/Fisher/fshToI.html?chapter_num=3",
+      "class": "primary_reprint",
+      "coverage": "Rate of return over cost and alternative streams"
+    },
+    "kettle-2016": {
+      "authors": [
+        "Keri L. Kettle",
+        "Remi Trudel",
+        "Simon J. Blanchard",
+        "Gerald Häubl"
+      ],
+      "year": 2016,
+      "title": "Repayment Concentration and Consumer Motivation to Get Out of Debt",
+      "url": "https://doi.org/10.1093/jcr/ucw037",
+      "class": "peer_reviewed_abstract",
+      "coverage": "Abstract only; field study and three experiments"
+    },
+    "myers-1984": {
+      "authors": [
+        "Stewart C. Myers"
+      ],
+      "year": 1984,
+      "title": "The Capital Structure Puzzle",
+      "url": "https://doi.org/10.1111/j.1540-6261.1984.tb03646.x",
+      "class": "peer_reviewed",
+      "coverage": "Bibliographic record and opening"
+    },
+    "myers-2003": {
+      "authors": [
+        "Stewart C. Myers"
+      ],
+      "year": 2003,
+      "title": "Financing of Corporations",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1574010203010082",
+      "class": "review",
+      "coverage": "Abstract; four theories"
+    },
+    "thorp-2011": {
+      "authors": [
+        "Edward O. Thorp"
+      ],
+      "year": 2011,
+      "title": "Understanding the Kelly Criterion",
+      "url": "https://ideas.repec.org/h/wsi/wschap/9789814293501_0036.html",
+      "class": "primary_author_account",
+      "coverage": "Explicit Kelly 1956 influence and investment adaptation"
+    },
+    "busseti-2016": {
+      "authors": [
+        "Enzo Busseti",
+        "Ernest K. Ryu",
+        "Stephen Boyd"
+      ],
+      "year": 2016,
+      "title": "Risk-Constrained Kelly Gambling",
+      "url": "https://www.web.stanford.edu/~boyd/papers/kelly.html",
+      "class": "author_abstract",
+      "coverage": "Abstract: modeled drawdown constraints and simulations"
+    },
+    "skos-2009": {
+      "authors": [
+        "W3C"
+      ],
+      "year": 2009,
+      "title": "SKOS Reference",
+      "url": "https://www.w3.org/TR/skos-reference/",
+      "class": "standard",
+      "coverage": "Semantic relations"
+    },
+    "article": {
+      "authors": [
+        "Jean Christine",
+        "Celine Provini"
+      ],
+      "year": 2026,
+      "title": "Warren Buffett's 9 best money quotes apply to every income level",
+      "url": "https://stocks.apple.com/Awo2wY0MYQaKmfo8aYN3D_w",
+      "class": "secondary_partial",
+      "coverage": "First entry only; second heading truncated; full source inaccessible"
+    }
+  }
+}
