@@ -1,0 +1,40 @@
+{
+  "id": "basket.progressive_forward_valuation",
+  "owner": "B04",
+  "issue": 352,
+  "branch": "work/352-progressive-forward-valuation",
+  "purpose": "Estimate conditional share price as the market shifts valuation horizon toward later earnings; separate EPS estimate revisions and multiple changes.",
+  "status": "design_only",
+  "parent": {
+    "issue": 328,
+    "pr": 316,
+    "reference": {
+      "issue": 328,
+      "pr": 316,
+      "commit": "fce4e2b12045cf3ca2b762d8b5d25e242db408be",
+      "paths": [
+        "engines/valuation/relative_value/calendarize.py",
+        "research/models/rotation/skills/rotation-valuation-tiers/references/tier-math.md"
+      ]
+    }
+  },
+  "dependencies": [
+    {
+      "spark": "B02",
+      "purpose": "point-in-time prices/FX"
+    },
+    {
+      "spark": "B03",
+      "purpose": "earnings releases and estimate vintage availability"
+    },
+    {
+      "spark": "B07",
+      "purpose": "out-of-sample calibration"
+    }
+  ],
+  "artifacts": [
+    "model.json",
+    "feature-design.md"
+  ],
+  "next_action": "Specify a point-in-time replay using the existing rotation calendarization and independent multiple anchors; no production claim."
+}
