@@ -1,0 +1,48 @@
+{
+  "purpose": "US-tradable neocloud research sleeve, separate direct compute from landlords",
+  "version": "0.1.2",
+  "owner": "B17-337",
+  "branch": "work/337-vetf-neoclouds",
+  "parents": [
+    "B17",
+    "B04 shared valuation methodology"
+  ],
+  "dependencies": [
+    "#115 matched-date neocloud adapter",
+    "#121 CRWV research",
+    "#118 thematic basket",
+    "B02 price freshness",
+    "B05 ownership"
+  ],
+  "status": "research_provisional",
+  "objectives": [
+    "classify investable candidates",
+    "compare matched periods",
+    "rank 2030 shareholder returns after valuation qualification"
+  ],
+  "feature_design": "feature-design.md",
+  "evidence": "rebound-2026-12-03T174936Z.json",
+  "next_action": "Review proposed extension with existing B04 relative-value owner; replay Dec3 fixture from authorized source, then qualify common-horizon valuation. No duplicate engine.",
+  "prior_evidence": [
+    "snapshot-2026-11-30.json",
+    "snapshot-2026-12-03.json"
+  ],
+  "corrections": [
+    {
+      "record": "snapshot-2026-12-03.json",
+      "field": "benchmark.dec1_close",
+      "corrected_value": 156.67,
+      "reason": "156.42 is dividend-adjusted historical close, 156.67 unadjusted; two-session raw price return unchanged. Dec2 quoted daily change is dividend-adjusted."
+    }
+  ],
+  "planned_children": [
+    {
+      "id": "_REBOUND_PROGRESSION",
+      "status": "proposal",
+      "design": "rebound-progression-design.json",
+      "parent": "feature-design.md",
+      "receiver": "B04 #328 / B06 #278 / _PATTERNS ticker skills owner",
+      "source": "PR #316 existing rebound.py"
+    }
+  ]
+}
