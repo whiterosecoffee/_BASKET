@@ -1,0 +1,77 @@
+{
+  "id": "vetf-hyperscalers",
+  "version": "0.1.0",
+  "status": "provisional",
+  "owner": {
+    "spark": "B17",
+    "issue": 346,
+    "branch": "work/346-vetf-hyperscalers"
+  },
+  "parent_ref": "https://github.com/whiterosecoffee/_PATTERNS/blob/_TICKERS/_vETFs/_TICKERS/_vETFs/state.json",
+  "peer_ref": "https://github.com/whiterosecoffee/_BASKET/pull/338",
+  "purpose": "Compare USD share-price and total shareholder returns, capital rotation and AI investment monetization.",
+  "core": [
+    {
+      "ticker": "ORCL",
+      "weight": null,
+      "status": "candidate"
+    },
+    {
+      "ticker": "GOOGL",
+      "weight": null,
+      "status": "candidate"
+    },
+    {
+      "ticker": "META",
+      "weight": null,
+      "status": "candidate"
+    },
+    {
+      "ticker": "MSFT",
+      "weight": null,
+      "status": "candidate"
+    },
+    {
+      "ticker": "AMZN",
+      "weight": null,
+      "status": "candidate"
+    }
+  ],
+  "excluded_duplicate": "GOOG",
+  "comparison_pools": {
+    "neoclouds": [
+      "CRWV",
+      "NBIS"
+    ],
+    "custom_silicon": [
+      "AVGO",
+      "MRVL"
+    ],
+    "accelerators": [
+      "NVDA",
+      "AMD"
+    ],
+    "enterprise_infrastructure": [
+      "DELL",
+      "HPE",
+      "IBM"
+    ],
+    "chinese_cloud": [
+      "BABA",
+      "TCEHY",
+      "BIDU"
+    ],
+    "optical": [
+      "LITE",
+      "COHR",
+      "AAOI"
+    ]
+  },
+  "dependencies": [
+    "B02",
+    "B04",
+    "B06"
+  ],
+  "snapshot": "2026-12-03.json",
+  "next_action": "Retrieve synchronized December 3 prices and 200-session ranges; compare calendarized EPS and capital return scenarios."
+}
