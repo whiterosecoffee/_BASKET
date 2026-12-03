@@ -1,0 +1,116 @@
+{
+  "object_type": "research_component_state",
+  "version": "0.1.0",
+  "id": "B17-354",
+  "purpose": "Explain cumulative macro recipes, test drawdown and relief associations, preserve failed hypotheses and prepare prospective calibration.",
+  "owner": "B17",
+  "issue": "https://github.com/whiterosecoffee/_BASKET/issues/354",
+  "branch": "work/354-macro-compression-recipes",
+  "status": {
+    "implementation": "local_research_replay_executed",
+    "publication": "review_candidate; verify actual branch and PR in issue #354",
+    "forecast_calibration": "not_validated",
+    "integration": "not_merged"
+  },
+  "parent": {
+    "repo": "whiterosecoffee/_BASKET",
+    "path": "orchestration/sparks.json",
+    "ref": "840597e933cfe07282a4c6c6aaded0fb99d2af01",
+    "pointer": "/sparks/17",
+    "lookup_id": "B17",
+    "note": "B17 is /sparks/17 in pinned catalog; lookup_id guards identity."
+  },
+  "composition": [
+    {
+      "role": "standing_guidance",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "840597e933cfe07282a4c6c6aaded0fb99d2af01",
+      "path": "AGENTS.md"
+    },
+    {
+      "role": "composed_macro_measure_register",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "work/141-macro-backdrop-register",
+      "path": "research/composites/macro_backdrop/macros.v1.json",
+      "adoption": "read-only; its no-forecast rule remains local; no modification",
+      "input_revision": "01b22c06fcd4ab16bf7a22da537de5085b7aba69"
+    },
+    {
+      "role": "physical_supply_contract",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "work/158-macro-delta-handoff",
+      "path": "research/composites/macro_delta_handoff/proposal.v1.json",
+      "input_revision": "83553bc170a83bfea77349554db9cc9f67cefafe"
+    },
+    {
+      "role": "evaluation_method_reference",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "work/339-historical-state-evaluation",
+      "path": "research/traversal/historical_state_evaluation/README.md",
+      "input_revision": "6daf244fb33229d18b08cd99fff7265857f4268c"
+    }
+  ],
+  "objectives": {
+    "top": "Explain cumulative macro drawdown/relief recipes without unsupported odds",
+    "current": "Retain executable 2026 YTD proxy replay and explicit conditional ranges",
+    "next": "Qualify historical vintages and independent episode-based calibration"
+  },
+  "feature_design": "feature-design.md",
+  "resources": {
+    "analysis": "analysis.md",
+    "model": "model.json",
+    "backtest": "backtest-results.json",
+    "method": "replay.py",
+    "validation": "test_replay.py"
+  },
+  "planned_children": [
+    {
+      "id": "vintage_qualified_replay",
+      "owner": "B02/B03",
+      "input": "point-in-time dated macro releases, event/source timestamps, adjusted/total-return series and corporate actions",
+      "output": "frozen input manifest"
+    },
+    {
+      "id": "probability_calibration",
+      "owner": "B07 existing #93",
+      "input": "frozen recipes and independent event blocks, historical vintages",
+      "output": "purged chronological validation, Brier/log loss, reliability, base-rate comparison, interval coverage"
+    },
+    {
+      "id": "independent_reproduction",
+      "owner": "B01",
+      "input": "this exact source SHA and private qualified input hash",
+      "output": "independent arithmetic/leakage/denominator acceptance"
+    }
+  ],
+  "evidence": {
+    "input_sha256": "128757e462b48d5e32931813dc90b2a6cf56f7a5cfebb349803e1993e35466ae",
+    "daily_trace": {
+      "rows": 231,
+      "sha256": "d5682f1b75d5c4db3f9c127b007b50274a65e09eeae8072d0949df5e4a075143",
+      "published_in_git": false,
+      "reason": "Private replay checkpoint; regenerate from approved input."
+    },
+    "rows": 2277,
+    "sessions_per_ticker": 253,
+    "evaluation_sessions": 231,
+    "primary_20session_resolved_grid_rows": 11,
+    "local_unit_tests": {
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent_CI": "not_run",
+    "full_macro_event_vintage_backtest": "incomplete"
+  },
+  "limitations": [
+    "Not held out: provisional thresholds declared after the evaluated year.",
+    "Daily windows overlap; grid removes within-ticker overlap at 20 sessions only, not at 60.",
+    "Tickers share macro episodes; never pool as independent trials.",
+    "Split-adjusted price returns exclude distributions; bond ETF income/roll effects confound proxies.",
+    "No causal attribution or calibrated probability; vintage and corporate action checks remain pending.",
+    "Close-only outcomes omit intraday extremes; no tradable P&L or next-open fills modeled."
+  ],
+  "next_action": "B07 via existing #93 to freeze recipes and qualify a multi-year, vintage-aware held-out calibration; retain failed rule as baseline evidence."
+}

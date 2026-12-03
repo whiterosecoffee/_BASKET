@@ -1,0 +1,1441 @@
+{
+  "object_type": "basket.macro_compression_research",
+  "object_version": "0.1.0",
+  "schema_registered": false,
+  "id": "B17-354-macro-recipes-20261203",
+  "purpose": "Explain cumulative macro recipes, test drawdown and relief associations, preserve failed hypotheses and prepare prospective calibration.",
+  "as_of": "2026-12-03T17:41:26.314864+00:00",
+  "market_snapshot_at": "2026-12-03T17:37:04Z",
+  "display_timezone": "America/Phoenix",
+  "reporting_currency": "USD",
+  "status": "research_prototype_not_forecast",
+  "owner": {
+    "spark": "B17",
+    "issue": 354,
+    "branch": "work/354-macro-compression-recipes",
+    "exclusive_path": "research/composites/macro_recipes/2026-12-03/**"
+  },
+  "parents": [
+    {
+      "role": "standing_guidance",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "840597e933cfe07282a4c6c6aaded0fb99d2af01",
+      "path": "AGENTS.md"
+    },
+    {
+      "role": "composed_macro_measure_register",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "work/141-macro-backdrop-register",
+      "path": "research/composites/macro_backdrop/macros.v1.json",
+      "adoption": "read-only; its no-forecast rule remains local; no modification",
+      "input_revision": "01b22c06fcd4ab16bf7a22da537de5085b7aba69"
+    },
+    {
+      "role": "physical_supply_contract",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "work/158-macro-delta-handoff",
+      "path": "research/composites/macro_delta_handoff/proposal.v1.json",
+      "input_revision": "83553bc170a83bfea77349554db9cc9f67cefafe"
+    },
+    {
+      "role": "evaluation_method_reference",
+      "repo": "whiterosecoffee/_BASKET",
+      "ref": "work/339-historical-state-evaluation",
+      "path": "research/traversal/historical_state_evaluation/README.md",
+      "input_revision": "6daf244fb33229d18b08cd99fff7265857f4268c"
+    }
+  ],
+  "decision": {
+    "question": "Will a rebound retest recent lows, or develop a new deep loss?",
+    "judgment": "Renewed drawdown risk remains material, especially semiconductors; current breadth/oil response supports relief and does not establish synchronized broad deterioration.",
+    "probability": null,
+    "why_null": "2026 has few independent major episodes; retrospective thresholds and proxy/vintage gaps prevent a defensible forecast probability.",
+    "definitions": {
+      "deep_new_loss": {
+        "SPY": -5,
+        "QQQ": -8,
+        "SMH": -12
+      },
+      "deep_new_loss_basis": "Minimum next 20 completed closes relative to decision close; ticker-specific research thresholds, not universal definitions.",
+      "retest": "After >=5% recovery from prior 60-session closing low, next 20 closes reach within 1% above that low.",
+      "intraday_low_retest": "Not evaluated; closing-low anchors are distinct from intraday troughs."
+    }
+  },
+  "current_snapshot": [
+    {
+      "ticker": "SPY",
+      "price_usd": 739.7288,
+      "change_from_previous_close_pct": 0.118,
+      "observed_at": "2026-12-03T17:37:04.147760+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320324.1477604,
+      "status_at_capture": "snapshot_only",
+      "prior_low_date": "2026-11-20",
+      "prior_low_close_usd": 689.81,
+      "return_to_prior_low_pct": -6.748256928755514
+    },
+    {
+      "ticker": "QQQ",
+      "price_usd": 674.11,
+      "change_from_previous_close_pct": 1.178,
+      "observed_at": "2026-12-03T17:37:03.372555+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320323.3725555,
+      "status_at_capture": "snapshot_only",
+      "prior_low_date": "2026-11-20",
+      "prior_low_close_usd": 608.45,
+      "return_to_prior_low_pct": -9.740250107549208
+    },
+    {
+      "ticker": "SMH",
+      "price_usd": 470.98,
+      "change_from_previous_close_pct": 3.417,
+      "observed_at": "2026-12-03T17:37:04.415140+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320324.4151397,
+      "status_at_capture": "snapshot_only",
+      "prior_low_date": "2026-11-20",
+      "prior_low_close_usd": 400.06,
+      "return_to_prior_low_pct": -15.05796424476623
+    },
+    {
+      "ticker": "IWM",
+      "price_usd": 276.7,
+      "change_from_previous_close_pct": -0.0975,
+      "observed_at": "2026-12-03T17:37:04.141608+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320324.1416082,
+      "status_at_capture": "snapshot_only"
+    },
+    {
+      "ticker": "RSP",
+      "price_usd": 219.6999,
+      "change_from_previous_close_pct": 0.0364,
+      "observed_at": "2026-12-03T17:37:02.779111+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320322.7791111,
+      "status_at_capture": "snapshot_only"
+    },
+    {
+      "ticker": "TLT",
+      "price_usd": 79.675,
+      "change_from_previous_close_pct": -0.157,
+      "observed_at": "2026-12-03T17:37:01.957651+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320321.9576507,
+      "status_at_capture": "snapshot_only"
+    },
+    {
+      "ticker": "HYG",
+      "price_usd": 76.325,
+      "change_from_previous_close_pct": -0.00655,
+      "observed_at": "2026-12-03T17:37:00.069957+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320320.069957,
+      "status_at_capture": "snapshot_only"
+    },
+    {
+      "ticker": "UUP",
+      "price_usd": 30.0291,
+      "change_from_previous_close_pct": 0.231,
+      "observed_at": "2026-12-03T17:36:51.063105+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320311.0631049,
+      "status_at_capture": "snapshot_only"
+    },
+    {
+      "ticker": "USO",
+      "price_usd": 141.615,
+      "change_from_previous_close_pct": -2.64,
+      "observed_at": "2026-12-03T17:36:59.088762+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320319.0887618,
+      "status_at_capture": "snapshot_only"
+    },
+    {
+      "ticker": "AVGO",
+      "price_usd": 345.21,
+      "change_from_previous_close_pct": 1.425,
+      "observed_at": "2026-12-03T17:37:03.214004+00:00",
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "source_id": "S15",
+      "ttd_seconds": 900,
+      "expires_at_unix": 1796320323.2140043,
+      "status_at_capture": "snapshot_only"
+    }
+  ],
+  "completed_session_features": {
+    "date": "2026-12-02",
+    "returns_shorter_windows_pct": {
+      "1": {
+        "SPY": -0.025708680062230815,
+        "QQQ": -0.5596931389083792,
+        "SMH": -2.506796823154145,
+        "IWM": 0.5262775842044265,
+        "RSP": 0.4712017933116819,
+        "TLT": -0.10015022533800266,
+        "HYG": 0.11804826862540363,
+        "UUP": 0.16716817118020977,
+        "USO": 1.3305468477882165
+      },
+      "5": {
+        "SPY": 2.793622527059747,
+        "QQQ": 4.413101394765695,
+        "SMH": 6.718219097832456,
+        "IWM": 3.6797184996631094,
+        "RSP": 2.6453542718265055,
+        "TLT": -2.0738740949809764,
+        "HYG": -0.13083867591261455,
+        "UUP": 1.1137360782990324,
+        "USO": 7.406040020674887
+      }
+    },
+    "returns_20d_pct": {
+      "SPY": -2.0534234771657722,
+      "QQQ": -2.77550782162036,
+      "SMH": -12.16925094499729,
+      "IWM": -1.0078987812287776,
+      "RSP": 0.1641886344978527,
+      "TLT": -1.615090617679693,
+      "HYG": -0.8443751623798512,
+      "UUP": 3.2747328507411133,
+      "USO": -8.035657836505017
+    },
+    "rsp_spy_20d_pct": 2.2641037496054173,
+    "smh_qqq_20d_pct": -9.661910196601553,
+    "bits": {
+      "oil_shock": false,
+      "duration_selloff": false,
+      "dollar_squeeze": true,
+      "narrowing_breadth": false,
+      "semis_lag": true
+    },
+    "macro_count": 1,
+    "recipe": "dollar_squeeze+semis_lag",
+    "arms": {
+      "macro_only": false,
+      "macro_plus_confirmation": false,
+      "market_confirmation_only": true
+    }
+  },
+  "factor_model": {
+    "valuation_identity": "P/P0 = (EPS/EPS0)*(PE/PE0); log(P/P0)=sum(log1p(component shocks)).",
+    "scope": "Constant forward earnings horizon; no fiscal roll-forward, dividend total return or buyback double counting.",
+    "attribution": "All contribution shocks are analyst assumptions. Historical identified causal coefficients and fitted probabilities are null.",
+    "no_double_counting": "Oil, freight and inflation describe one upstream shock. Translate their joint net effect into EPS and discount-rate channels once; residual risk/liquidity terms exclude that same channel. Residual dependence is unknown.",
+    "ingredients": [
+      {
+        "id": "physical_energy",
+        "source_ids_csv": "S04,S05,S06",
+        "observation_contract": "net exports, refining, LNG, inventories and replacement supply",
+        "equity_channel": "Freight/input cost and household purchasing power",
+        "primary_output": "eps_margin",
+        "guardrail": "Escalation if net supply losses persist; relief if flows reroute and inventories buffer",
+        "historical_coefficient": null
+      },
+      {
+        "id": "inflation_policy",
+        "source_ids_csv": "S01,S02,S03",
+        "observation_contract": "PCE, CPI, expected policy path, real yields",
+        "equity_channel": "Discount multiple and financing costs",
+        "primary_output": "multiple_discount_rate",
+        "guardrail": "Do not separately count oil inflation and rate reaction as two independent rate shocks",
+        "historical_coefficient": null
+      },
+      {
+        "id": "growth_labor",
+        "source_ids_csv": "S01,S12",
+        "observation_contract": "real spending, payrolls, wages, unemployment",
+        "equity_channel": "Revenue and profit growth",
+        "primary_output": "eps_growth",
+        "guardrail": "Weak payrolls are relief only if disinflation dominates recession revisions",
+        "historical_coefficient": null
+      },
+      {
+        "id": "dollar_international",
+        "source_ids_csv": "S07,S14",
+        "observation_contract": "USD impulse, yen intervention and global financing",
+        "equity_channel": "USD revenue translation, foreign demand, leverage unwinds",
+        "primary_output": "eps_growth",
+        "guardrail": "UUP is a futures ETF proxy; translation and funding effects need issuer-specific weights",
+        "historical_coefficient": null
+      },
+      {
+        "id": "ai_economics",
+        "source_ids_csv": "S11,S14",
+        "observation_contract": "capex funding, backlog conversion, earnings revisions",
+        "equity_channel": "Semiconductor demand, software monetization and equity risk premium",
+        "primary_output": "eps_growth",
+        "guardrail": "Actual issuer earnings inputs not retrieved; sector-specific hypotheses only",
+        "historical_coefficient": null
+      },
+      {
+        "id": "credit_liquidity",
+        "source_ids_csv": "S03,S14",
+        "observation_contract": "OAS, repo, issuance, reserve conditions, ETF liquidity",
+        "equity_channel": "Refinancing, funding availability and forced selling",
+        "primary_output": "multiple_liquidity",
+        "guardrail": "OAS/repo not retrieved; HYG price is not credit spread",
+        "historical_coefficient": null
+      },
+      {
+        "id": "breadth_positioning",
+        "source_ids_csv": "S14,S15",
+        "observation_contract": "RSP/SPY, IWM/SPY, SMH/QQQ, actual flows/options if available",
+        "equity_channel": "Concentration and amplification of shocks",
+        "primary_output": "multiple_risk_premium",
+        "guardrail": "Ratios describe relative prices; do not infer fund flows, dealer gamma or causal return attribution",
+        "historical_coefficient": null
+      },
+      {
+        "id": "trade_fiscal_china",
+        "source_ids_csv": "S03",
+        "observation_contract": "tariffs, export controls, fiscal issuance, China demand and supply responses",
+        "equity_channel": "Revenue access, margins, term premium and global supply substitution",
+        "primary_output": "eps_growth",
+        "guardrail": "Current primary policy/shipping-cost vintages incomplete; remain unknown, not neutral",
+        "historical_coefficient": null
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "relief",
+      "name": "Contained attacks and policy relief",
+      "horizon_sessions": [
+        5,
+        60
+      ],
+      "conditions": [
+        "No sustained net export/refinery loss",
+        "Oil/freight risk premium fades",
+        "Rate expectations stop rising",
+        "AI estimates and financing hold"
+      ],
+      "classification": "assumed sensitivity; not calibrated forecast",
+      "probability": null,
+      "range_method": "Joint low and joint high endpoints; not a confidence interval; factor dependence not estimated.",
+      "outputs": {
+        "SPY": {
+          "anchor_usd": 739.7288,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              0,
+              0.02
+            ],
+            "multiple_discount_rate": [
+              0.02,
+              0.04
+            ],
+            "multiple_risk_premium": [
+              0.01,
+              0.03
+            ]
+          },
+          "price_change_pct_range": [
+            3.0200000000000005,
+            9.262400000000003
+          ],
+          "price_usd_range": [
+            762.06860976,
+            808.2454403712001
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              0.0,
+              0.019802627296179712
+            ],
+            "multiple_discount_rate": [
+              0.019802627296179712,
+              0.039220713153281295
+            ],
+            "multiple_risk_premium": [
+              0.009950330853168083,
+              0.0295588022415444
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "QQQ": {
+          "anchor_usd": 674.11,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              0,
+              0.03
+            ],
+            "multiple_discount_rate": [
+              0.03,
+              0.06
+            ],
+            "multiple_risk_premium": [
+              0.02,
+              0.05
+            ]
+          },
+          "price_change_pct_range": [
+            5.059999999999998,
+            14.639000000000024
+          ],
+          "price_usd_range": [
+            708.219966,
+            772.7929629000001
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              0.0,
+              0.0295588022415444
+            ],
+            "multiple_discount_rate": [
+              0.0295588022415444,
+              0.058268908123975775
+            ],
+            "multiple_risk_premium": [
+              0.019802627296179712,
+              0.04879016416943201
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "SMH": {
+          "anchor_usd": 470.98,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              0,
+              0.04
+            ],
+            "multiple_discount_rate": [
+              0.04,
+              0.08
+            ],
+            "multiple_risk_premium": [
+              0.03,
+              0.08
+            ]
+          },
+          "price_change_pct_range": [
+            7.120000000000015,
+            21.305600000000034
+          ],
+          "price_usd_range": [
+            504.51377600000006,
+            571.3251148800002
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              0.0,
+              0.039220713153281295
+            ],
+            "multiple_discount_rate": [
+              0.039220713153281295,
+              0.07696104113612832
+            ],
+            "multiple_risk_premium": [
+              0.0295588022415444,
+              0.07696104113612832
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        }
+      }
+    },
+    {
+      "id": "contained_volatility",
+      "name": "Repeated attacks, little additional supply loss",
+      "horizon_sessions": [
+        5,
+        20
+      ],
+      "conditions": [
+        "Elevated energy/freight uncertainty",
+        "No lasting regional infrastructure outage",
+        "Earnings estimates broadly stable"
+      ],
+      "classification": "assumed sensitivity; not calibrated forecast",
+      "probability": null,
+      "range_method": "Joint low and joint high endpoints; not a confidence interval; factor dependence not estimated.",
+      "outputs": {
+        "SPY": {
+          "anchor_usd": 739.7288,
+          "contribution_assumptions_decimal": {
+            "eps_margin": [
+              -0.01,
+              0
+            ],
+            "multiple_discount_rate": [
+              -0.025,
+              -0.01
+            ],
+            "multiple_risk_premium": [
+              -0.025,
+              -0.01
+            ]
+          },
+          "price_change_pct_range": [
+            -5.888125000000011,
+            -1.9900000000000029
+          ],
+          "price_usd_range": [
+            696.172643595,
+            725.00819688
+          ],
+          "component_log_contributions_range": {
+            "eps_margin": [
+              -0.010050335853501442,
+              0.0
+            ],
+            "multiple_discount_rate": [
+              -0.025317807984289876,
+              -0.010050335853501442
+            ],
+            "multiple_risk_premium": [
+              -0.025317807984289876,
+              -0.010050335853501442
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "QQQ": {
+          "anchor_usd": 674.11,
+          "contribution_assumptions_decimal": {
+            "eps_margin": [
+              -0.01,
+              0
+            ],
+            "multiple_discount_rate": [
+              -0.04,
+              -0.02
+            ],
+            "multiple_risk_premium": [
+              -0.04,
+              -0.015
+            ]
+          },
+          "price_change_pct_range": [
+            -8.761600000000014,
+            -3.4700000000000064
+          ],
+          "price_usd_range": [
+            615.0471782399999,
+            650.718383
+          ],
+          "component_log_contributions_range": {
+            "eps_margin": [
+              -0.010050335853501442,
+              0.0
+            ],
+            "multiple_discount_rate": [
+              -0.04082199452025513,
+              -0.02020270731751945
+            ],
+            "multiple_risk_premium": [
+              -0.04082199452025513,
+              -0.01511363781004817
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "SMH": {
+          "anchor_usd": 470.98,
+          "contribution_assumptions_decimal": {
+            "eps_margin": [
+              -0.02,
+              0
+            ],
+            "multiple_discount_rate": [
+              -0.05,
+              -0.02
+            ],
+            "multiple_risk_premium": [
+              -0.06,
+              -0.02
+            ]
+          },
+          "price_change_pct_range": [
+            -12.486000000000008,
+            -3.960000000000008
+          ],
+          "price_usd_range": [
+            412.17343719999997,
+            452.329192
+          ],
+          "component_log_contributions_range": {
+            "eps_margin": [
+              -0.02020270731751945,
+              0.0
+            ],
+            "multiple_discount_rate": [
+              -0.051293294387550536,
+              -0.02020270731751945
+            ],
+            "multiple_risk_premium": [
+              -0.06187540371808747,
+              -0.02020270731751945
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        }
+      }
+    },
+    {
+      "id": "stacked_stress",
+      "name": "Energy shock plus tighter funding and AI revisions",
+      "horizon_sessions": [
+        20,
+        60
+      ],
+      "conditions": [
+        "Net export or refining loss persists",
+        "Oil shock feeds inflation and tightening expectations",
+        "AI funding/earnings revisions weaken",
+        "Breadth deteriorates"
+      ],
+      "classification": "assumed sensitivity; not calibrated forecast",
+      "probability": null,
+      "range_method": "Joint low and joint high endpoints; not a confidence interval; factor dependence not estimated.",
+      "outputs": {
+        "SPY": {
+          "anchor_usd": 739.7288,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              -0.03,
+              -0.01
+            ],
+            "eps_margin": [
+              -0.02,
+              -0.01
+            ],
+            "multiple_discount_rate": [
+              -0.06,
+              -0.03
+            ],
+            "multiple_risk_premium": [
+              -0.05,
+              -0.03
+            ],
+            "multiple_liquidity": [
+              -0.02,
+              -0.01
+            ]
+          },
+          "price_change_pct_range": [
+            -16.809191600000005,
+            -8.704567090000015
+          ],
+          "price_usd_range": [
+            615.3863686876191,
+            675.338610319948
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              -0.030459207484708546,
+              -0.010050335853501442
+            ],
+            "eps_margin": [
+              -0.02020270731751945,
+              -0.010050335853501442
+            ],
+            "multiple_discount_rate": [
+              -0.06187540371808747,
+              -0.030459207484708546
+            ],
+            "multiple_risk_premium": [
+              -0.051293294387550536,
+              -0.030459207484708546
+            ],
+            "multiple_liquidity": [
+              -0.02020270731751945,
+              -0.010050335853501442
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "QQQ": {
+          "anchor_usd": 674.11,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              -0.04,
+              -0.02
+            ],
+            "eps_margin": [
+              -0.02,
+              -0.01
+            ],
+            "multiple_discount_rate": [
+              -0.09,
+              -0.04
+            ],
+            "multiple_risk_premium": [
+              -0.07,
+              -0.04
+            ],
+            "multiple_liquidity": [
+              -0.03,
+              -0.01
+            ]
+          },
+          "price_change_pct_range": [
+            -22.768693120000005,
+            -11.480504320000017
+          ],
+          "price_usd_range": [
+            520.6239628087679,
+            596.7187723284479
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              -0.04082199452025513,
+              -0.02020270731751945
+            ],
+            "eps_margin": [
+              -0.02020270731751945,
+              -0.010050335853501442
+            ],
+            "multiple_discount_rate": [
+              -0.09431067947124132,
+              -0.04082199452025513
+            ],
+            "multiple_risk_premium": [
+              -0.07257069283483544,
+              -0.04082199452025513
+            ],
+            "multiple_liquidity": [
+              -0.030459207484708546,
+              -0.010050335853501442
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "SMH": {
+          "anchor_usd": 470.98,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              -0.06,
+              -0.03
+            ],
+            "eps_margin": [
+              -0.03,
+              -0.01
+            ],
+            "multiple_discount_rate": [
+              -0.1,
+              -0.05
+            ],
+            "multiple_risk_premium": [
+              -0.1,
+              -0.06
+            ],
+            "multiple_liquidity": [
+              -0.04,
+              -0.02
+            ]
+          },
+          "price_change_pct_range": [
+            -29.098431999999995,
+            -15.960305800000018
+          ],
+          "price_usd_range": [
+            333.93220496640004,
+            395.8101517431599
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              -0.06187540371808747,
+              -0.030459207484708546
+            ],
+            "eps_margin": [
+              -0.030459207484708546,
+              -0.010050335853501442
+            ],
+            "multiple_discount_rate": [
+              -0.10536051565782631,
+              -0.051293294387550536
+            ],
+            "multiple_risk_premium": [
+              -0.10536051565782631,
+              -0.06187540371808747
+            ],
+            "multiple_liquidity": [
+              -0.04082199452025513,
+              -0.02020270731751945
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        }
+      }
+    },
+    {
+      "id": "regional_disruption",
+      "name": "Sustained regional outage and earnings contraction",
+      "horizon_sessions": [
+        20,
+        60
+      ],
+      "conditions": [
+        "Major sustained net supply loss after rerouting/replacement",
+        "Recessionary demand damage or funding stress",
+        "Broad downward earnings revisions and deleveraging"
+      ],
+      "classification": "assumed sensitivity; not calibrated forecast",
+      "probability": null,
+      "range_method": "Joint low and joint high endpoints; not a confidence interval; factor dependence not estimated.",
+      "outputs": {
+        "SPY": {
+          "anchor_usd": 739.7288,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              -0.08,
+              -0.04
+            ],
+            "eps_margin": [
+              -0.04,
+              -0.03
+            ],
+            "multiple_discount_rate": [
+              -0.1,
+              -0.07
+            ],
+            "multiple_risk_premium": [
+              -0.1,
+              -0.07
+            ],
+            "multiple_liquidity": [
+              -0.04,
+              -0.02
+            ]
+          },
+          "price_change_pct_range": [
+            -31.322368,
+            -21.071301760000015
+          ],
+          "price_usd_range": [
+            508.02822306201597,
+            583.8583123463729
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              -0.08338160893905106,
+              -0.04082199452025513
+            ],
+            "eps_margin": [
+              -0.04082199452025513,
+              -0.030459207484708546
+            ],
+            "multiple_discount_rate": [
+              -0.10536051565782631,
+              -0.07257069283483544
+            ],
+            "multiple_risk_premium": [
+              -0.10536051565782631,
+              -0.07257069283483544
+            ],
+            "multiple_liquidity": [
+              -0.04082199452025513,
+              -0.02020270731751945
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "QQQ": {
+          "anchor_usd": 674.11,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              -0.1,
+              -0.06
+            ],
+            "eps_margin": [
+              -0.04,
+              -0.03
+            ],
+            "multiple_discount_rate": [
+              -0.13,
+              -0.09
+            ],
+            "multiple_risk_premium": [
+              -0.12,
+              -0.08
+            ],
+            "multiple_liquidity": [
+              -0.05,
+              -0.03
+            ]
+          },
+          "price_change_pct_range": [
+            -37.159552,
+            -25.95418088
+          ],
+          "price_usd_range": [
+            423.61374401280005,
+            499.150271269832
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              -0.10536051565782631,
+              -0.06187540371808747
+            ],
+            "eps_margin": [
+              -0.04082199452025513,
+              -0.030459207484708546
+            ],
+            "multiple_discount_rate": [
+              -0.13926206733350766,
+              -0.09431067947124132
+            ],
+            "multiple_risk_premium": [
+              -0.12783337150988489,
+              -0.08338160893905106
+            ],
+            "multiple_liquidity": [
+              -0.051293294387550536,
+              -0.030459207484708546
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        },
+        "SMH": {
+          "anchor_usd": 470.98,
+          "contribution_assumptions_decimal": {
+            "eps_growth": [
+              -0.14,
+              -0.09
+            ],
+            "eps_margin": [
+              -0.06,
+              -0.04
+            ],
+            "multiple_discount_rate": [
+              -0.15,
+              -0.1
+            ],
+            "multiple_risk_premium": [
+              -0.15,
+              -0.1
+            ],
+            "multiple_liquidity": [
+              -0.07,
+              -0.04
+            ]
+          },
+          "price_change_pct_range": [
+            -45.68158300000002,
+            -32.068864
+          ],
+          "price_usd_range": [
+            255.82888038659988,
+            319.94206433280004
+          ],
+          "component_log_contributions_range": {
+            "eps_growth": [
+              -0.15082288973458366,
+              -0.09431067947124132
+            ],
+            "eps_margin": [
+              -0.06187540371808747,
+              -0.04082199452025513
+            ],
+            "multiple_discount_rate": [
+              -0.1625189294977749,
+              -0.10536051565782631
+            ],
+            "multiple_risk_premium": [
+              -0.1625189294977749,
+              -0.10536051565782631
+            ],
+            "multiple_liquidity": [
+              -0.07257069283483544,
+              -0.04082199452025513
+            ]
+          },
+          "estimated_historical_causal_contributions": null
+        }
+      }
+    }
+  ],
+  "backtest": {
+    "ref": "backtest-results.json",
+    "script": "replay.py",
+    "config": {
+      "version": "0.1.0",
+      "declared_on": "2026-12-03",
+      "lookback_sessions": 20,
+      "outcome_sessions": [
+        5,
+        20,
+        60
+      ],
+      "primary_grid_stride": 20,
+      "retest_lookback": 60,
+      "rebound_required_pct": 5,
+      "retest_tolerance_pct": 1,
+      "oil_20d_gte_pct": 10,
+      "duration_20d_lte_pct": -3,
+      "dollar_20d_gte_pct": 2,
+      "breadth_ratio_20d_lte_pct": -2,
+      "semis_ratio_20d_lte_pct": -5,
+      "warning": "Rules declared after observing this year; retrospective exploration, not prospective or held-out validation."
+    },
+    "input_sha256": "128757e462b48d5e32931813dc90b2a6cf56f7a5cfebb349803e1993e35466ae",
+    "input_rows": 2277,
+    "sessions_per_ticker": 253,
+    "evaluation_sessions": 231,
+    "period": [
+      "2026-01-02",
+      "2026-12-02"
+    ],
+    "full_calendar_year_complete": false,
+    "warmup_from": "2025-12-01",
+    "calibrated_probability": null,
+    "finding": "Two-of-three macro proxy rule fails on fixed 20-session calendar grid: SPY 0 true positives, 2 false positives, 1 false negative. Daily overlap gives different apparent performance; no predictive validation claimed.",
+    "scope_limit": "Executes price/proxy association replay; a vintage-qualified economic-release or event-surprise backtest is not complete.",
+    "daily_trace_manifest": {
+      "rows": 231,
+      "sha256": "d5682f1b75d5c4db3f9c127b007b50274a65e09eeae8072d0949df5e4a075143",
+      "published_in_git": false,
+      "reason": "Private replay checkpoint; regenerate from approved input."
+    }
+  },
+  "historical_narrative_recipes": [
+    {
+      "trough_date": "2026-03-30",
+      "source_ids": [
+        "S08"
+      ],
+      "recipe": [
+        "war_expansion",
+        "oil_shock",
+        "easing_removed"
+      ],
+      "status": "retrospective context, not causal attribution"
+    },
+    {
+      "trough_date": "2026-06-10",
+      "source_ids": [
+        "S09"
+      ],
+      "recipe": [
+        "renewed_strikes",
+        "inflation",
+        "ai_unwind"
+      ],
+      "status": "retrospective context"
+    },
+    {
+      "trough_date": "2026-09-16",
+      "source_ids": [
+        "S10"
+      ],
+      "recipe": [
+        "energy_inflation",
+        "fed_hike",
+        "higher_discount_rates"
+      ],
+      "status": "retrospective context"
+    },
+    {
+      "trough_date": "2026-11-20",
+      "source_ids": [
+        "S11"
+      ],
+      "recipe": [
+        "ai_valuation",
+        "monetization_doubt",
+        "ipo_disappointment"
+      ],
+      "status": "retrospective context; oil fell over much of this decline, counterexample to oil-only explanation"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "escalate",
+      "condition": "Confirmed additional net export/refinery loss persists 3-5 sessions AND energy/freight impulse increases AND rate expectations or credit/funding worsen",
+      "status": "hypothesis; thresholds not validated"
+    },
+    {
+      "id": "broaden_stress",
+      "condition": "RSP/SPY turns down, small caps weaken, leaders fail to reclaim rebound; distinguish relative weakness from absolute market decline",
+      "status": "hypothesis"
+    },
+    {
+      "id": "relief",
+      "condition": "Supply throughput stabilizes, oil/freight falls without recessionary earnings cuts, rates stabilize and breadth participates",
+      "status": "hypothesis"
+    },
+    {
+      "id": "counterexample",
+      "condition": "Oil falls but semis continue to weaken; investigate AI earnings, policy and positioning separately",
+      "status": "required falsification"
+    }
+  ],
+  "calendar": [
+    {
+      "date": "2026-12-04",
+      "event": "November jobs",
+      "time_arizona": "06:30",
+      "source_id": "S12"
+    },
+    {
+      "date": "2026-12-09",
+      "event": "FOMC decision",
+      "time_arizona": "12:00",
+      "source_id": "S13"
+    },
+    {
+      "date": "2026-12-10",
+      "event": "November CPI",
+      "time_arizona": "06:30",
+      "source_id": "S12"
+    }
+  ],
+  "planned_children": [
+    {
+      "id": "vintage_qualified_replay",
+      "owner": "B02/B03",
+      "input": "point-in-time dated macro releases, event/source timestamps, adjusted/total-return series and corporate actions",
+      "output": "frozen input manifest"
+    },
+    {
+      "id": "probability_calibration",
+      "owner": "B07 existing #93",
+      "input": "frozen recipes and independent event blocks, historical vintages",
+      "output": "purged chronological validation, Brier/log loss, reliability, base-rate comparison, interval coverage"
+    },
+    {
+      "id": "independent_reproduction",
+      "owner": "B01",
+      "input": "this exact source SHA and private qualified input hash",
+      "output": "independent arithmetic/leakage/denominator acceptance"
+    }
+  ],
+  "missing_inputs": [
+    "Historical PIT OAS, real yields/breakevens, shipping/LNG/insurance/freight, rate surprise series, economic consensus surprises, issuer EPS revision vintages, positioning/dealer gamma, fiscal/China policy vintages.",
+    "No archived original-publication vintages for all narrative sources; some exact publication timestamps unknown.",
+    "No current company-specific earnings bridge for AVGO, NVDA, memory or optics in this macro scope."
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "class": "primary",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "available_at": "2026-11-25T13:30:00Z",
+      "period_end": "2026-10-31",
+      "facts": {
+        "pce_yoy_pct": 3.8,
+        "core_pce_yoy_pct": 3.3,
+        "pce_mom_pct": 0.3,
+        "real_pce_mom": "approximately flat"
+      },
+      "effective_at": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "latest retrieved release"
+      }
+    },
+    {
+      "id": "S02",
+      "class": "primary",
+      "url": "https://www.bls.gov/news.release/CPI.htm",
+      "available_at": "2026-11-10T13:30:00Z",
+      "period_end": "2026-10-31",
+      "facts": {
+        "cpi_mom_pct": 0.4,
+        "prior_cpi_mom_pct": 0.6,
+        "headline_cpi_yoy_pct": null
+      },
+      "limitation": "BLS says missing October 2025 indexes prevent many October 2026 YoY comparisons; do not manufacture headline YoY.",
+      "effective_at": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "latest retrieved release"
+      }
+    },
+    {
+      "id": "S03",
+      "class": "primary",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+      "available_at": "2026-11-18T19:00:00Z",
+      "effective_at": "2026-10-28",
+      "facts": {
+        "fed_funds_range_pct": [
+          3.75,
+          4
+        ],
+        "policy_direction": "further tightening considered likely; no future decision guaranteed",
+        "reserve_condition": "ample at meeting"
+      },
+      "limitation": "October meeting assessment, not current repo funding telemetry.",
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "latest retrieved release"
+      }
+    },
+    {
+      "id": "S04",
+      "class": "primary",
+      "url": "https://ir.eia.gov/wpsr/summary.txt",
+      "available_at": "2026-12-02T15:30:00Z",
+      "period_end": "2026-11-27",
+      "facts": {
+        "commercial_crude_build_million_barrels": 3.3,
+        "commercial_crude_inventory_million_barrels": 422.2,
+        "crude_vs_5year_average_pct": -2,
+        "distillates_vs_5year_average_pct": -8,
+        "refinery_utilization_pct": 97.8
+      },
+      "effective_at": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "latest retrieved release"
+      }
+    },
+    {
+      "id": "S05",
+      "class": "reported_news",
+      "url": "https://uk.marketscreener.com/news/oil-rises-for-a-third-day-as-gulf-shipping-attacks-increase-supply-worries-ce7851ddd98afe26",
+      "available_at": "2026-12-03T15:57:00Z",
+      "observed_at": "2026-12-03T15:18:00Z",
+      "facts": {
+        "brent_february_usd_per_barrel": 93.18,
+        "wti_january_usd_per_barrel": 84.88
+      },
+      "limitation": "Reuters reporting; belligerent mine/attack claims within article retain attribution, not independent confirmation.",
+      "effective_at": null,
+      "period_end": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S06",
+      "class": "reported_news",
+      "url": "https://www.reuters.com/world/middle-east/iran-threatens-destroy-regional-energy-infrastructure-if-its-own-facilities-are-2026-12-02/",
+      "available_at": null,
+      "effective_at": "2026-12-02",
+      "facts": {
+        "event": "Iranian military threat of retaliation against regional energy infrastructure"
+      },
+      "limitation": "Threat is not proof of damage or lost production.",
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S07",
+      "class": "reported_news",
+      "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-03/",
+      "available_at": null,
+      "observed_at": "2026-12-03",
+      "facts": {
+        "us10y_reported_intraday_pct": 5.016,
+        "dxy_reported_session_high": 105.1
+      },
+      "limitation": "Mutable intraday article, not synchronized to Massive 17:37 UTC snapshot.",
+      "effective_at": null,
+      "period_end": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S08",
+      "class": "reported_news",
+      "url": "https://uk.marketscreener.com/news/s-p-500-nasdaq-ease-as-investors-weigh-middle-east-conflict-outlook-ce7e51d9df88f62c",
+      "available_at": "2026-03-30T21:24:00Z",
+      "facts": {
+        "backdrop": "war expansion, oil shock, easing expectations removed"
+      },
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S09",
+      "class": "reported_news",
+      "url": "https://ca.marketscreener.com/news/equities-drop-oil-rallies-with-iran-us-tensions-and-high-inflation-in-focus-ce7f5cdbdf88f721",
+      "available_at": "2026-06-11T00:57:00Z",
+      "facts": {
+        "backdrop": "renewed strikes/threats, inflation, AI unwind"
+      },
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S10",
+      "class": "reported_news",
+      "url": "https://www.marketscreener.com/news/wall-street-gyrates-higher-after-fed-hikes-interest-rate-to-battle-inflation-ce785bd2de81fe2c",
+      "available_at": "2026-09-16T20:25:00Z",
+      "facts": {
+        "backdrop": "Fed hike, persistent inflation, energy shock"
+      },
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S11",
+      "class": "reported_news",
+      "url": "https://www.marketscreener.com/news/wall-st-ends-sharply-lower-on-ai-selloff-s-p-500-dow-in-correction-ce785ed3dd80f527",
+      "available_at": "2026-11-20T21:37:00Z",
+      "facts": {
+        "backdrop": "AI valuation/monetization concerns, weak Anthropic debut, broad correction"
+      },
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S12",
+      "class": "primary",
+      "url": "https://www.bls.gov/schedule/2026/",
+      "facts": {
+        "jobs_release": "2026-12-04T13:30:00Z",
+        "cpi_release": "2026-12-10T13:30:00Z"
+      },
+      "available_at": null,
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "latest retrieved release"
+      }
+    },
+    {
+      "id": "S13",
+      "class": "primary",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "facts": {
+        "fomc_meeting_dates": [
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      },
+      "available_at": null,
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "latest retrieved release"
+      }
+    },
+    {
+      "id": "S14",
+      "class": "market_data_provider",
+      "url": "https://massive.com/docs/rest/stocks/aggregates/custom-bars",
+      "provider": "Massive",
+      "endpoint": "/v2/aggs/ticker/{ticker}/range/1/day/2025-12-01/2026-12-02",
+      "params": {
+        "adjusted": true,
+        "sort": "asc",
+        "limit": 5000
+      },
+      "facts": {
+        "tickers": [
+          "SPY",
+          "QQQ",
+          "SMH",
+          "IWM",
+          "RSP",
+          "TLT",
+          "HYG",
+          "UUP",
+          "USO"
+        ],
+        "rows": 2277
+      },
+      "limitation": "Split-adjusted closes, no distributions. Point-in-time revision and full corporate action reconciliation unverified.",
+      "available_at": null,
+      "effective_at": null,
+      "period_end": null,
+      "observed_at": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    },
+    {
+      "id": "S15",
+      "class": "market_data_provider",
+      "url": "https://massive.com/docs/rest/stocks/snapshots/unified-snapshot",
+      "provider": "Massive",
+      "endpoint": "/v3/snapshot",
+      "observed_at": "2026-12-03T17:37:04Z",
+      "facts": {
+        "snapshot": "10 symbols, provider REAL-TIME labels"
+      },
+      "limitation": "Single snapshot, heterogeneous per-trade timestamps, no continuous monitoring.",
+      "available_at": null,
+      "effective_at": null,
+      "period_end": null,
+      "ingested_at": "2026-12-03T17:41:26.314864+00:00",
+      "freshness": {
+        "historical_truth": "retained",
+        "current_use": "timestamped observation or attributed report"
+      }
+    }
+  ],
+  "next_action": "B07 via existing #93 to freeze recipes and qualify a multi-year, vintage-aware held-out calibration; retain failed rule as baseline evidence.",
+  "source_freshness_policy": {
+    "snapshot": "15-minute analysis validity limit, then historical only; no refresh implied",
+    "macro_releases": "valid until superseding release; retain original reporting period",
+    "news": "reported status as retrieved; recheck before a new current call"
+  }
+}
