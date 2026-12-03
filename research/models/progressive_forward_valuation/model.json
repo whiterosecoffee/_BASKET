@@ -1,0 +1,187 @@
+{
+  "id": "basket.progressive_forward_valuation",
+  "version": "0.1.0-draft",
+  "classification": "scenario",
+  "status": "design_only",
+  "currency": "USD",
+  "as_of": "2026-12-03",
+  "parent": {
+    "issue": 328,
+    "pr": 316,
+    "commit": "fce4e2b12045cf3ca2b762d8b5d25e242db408be",
+    "paths": [
+      "engines/valuation/relative_value/calendarize.py",
+      "research/models/rotation/skills/rotation-valuation-tiers/references/tier-math.md"
+    ]
+  },
+  "related_issues": [
+    297,
+    126
+  ],
+  "purpose": "Estimate conditional share price as the market shifts valuation horizon toward later earnings; separate EPS estimate revisions and multiple changes.",
+  "inputs": {
+    "earlier_eps": 19.354838709677416,
+    "later_eps": 30,
+    "multiple": 17.8,
+    "base_price_usd": 344.51612903225805,
+    "assumption_provenance": "Illustrative scenario; no issuer, current market price or consensus verification asserted.",
+    "fiscal_period_end": null,
+    "eps_basis": "unspecified; real application requires consistent GAAP or adjusted diluted EPS",
+    "dividend_and_buyback_policy": "EPS incorporates projected diluted share count; add cash dividends separately to price return, do not double count repurchases."
+  },
+  "formulas": {
+    "effective_eps": "(1-w)*E0+w*E1",
+    "price": "M*effective_eps",
+    "price_return": "P/P_entry-1",
+    "simple_total_return": "(P+cash_dividends)/P_entry-1",
+    "implied_recognition_weight": "(P/M-E0)/(E1-E0), only conditional on independent multiple; undefined if E1=E0; report raw value, do not silently clip",
+    "mechanical_baseline": "Reuse fiscal calendarization and rolling NTM; prefer sum of next four dated quarterly EPS estimates when available.",
+    "recognition_premium": "w_assumed - w_mechanical, conditional on chosen multiple and EPS vintage",
+    "exact_change_decomposition": "M0*(E1_effective-E0_effective)+(M1-M0)*E1_effective; use fixed ordering for further split into EPS revisions and horizon weights."
+  },
+  "grid": [
+    {
+      "recognition_weight": 0,
+      "effective_eps": 19.354838709677416,
+      "price_usd": 344.51612903225805,
+      "return_fraction": 0
+    },
+    {
+      "recognition_weight": 0.25,
+      "effective_eps": 22.016129032258064,
+      "price_usd": 391.88709677419354,
+      "return_fraction": 0.13749999999999996
+    },
+    {
+      "recognition_weight": 0.5,
+      "effective_eps": 24.677419354838708,
+      "price_usd": 439.258064516129,
+      "return_fraction": 0.27500000000000013
+    },
+    {
+      "recognition_weight": 0.75,
+      "effective_eps": 27.338709677419352,
+      "price_usd": 486.6290322580645,
+      "return_fraction": 0.4125000000000001
+    },
+    {
+      "recognition_weight": 1,
+      "effective_eps": 30,
+      "price_usd": 534,
+      "return_fraction": 0.55
+    }
+  ],
+  "timing_scenarios": {
+    "classification": "illustrative quarter-end weights, not forecasts or probabilities",
+    "weights": {
+      "slow": [
+        0.1,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "moderate": [
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "accelerated": [
+        0.5,
+        0.75,
+        1,
+        1
+      ]
+    },
+    "prices_usd": {
+      "slow": [
+        363.46451612903223,
+        391.88709677419354,
+        439.258064516129,
+        486.6290322580645
+      ],
+      "moderate": [
+        391.88709677419354,
+        439.258064516129,
+        486.6290322580645,
+        534
+      ],
+      "accelerated": [
+        439.258064516129,
+        486.6290322580645,
+        534,
+        534
+      ]
+    }
+  },
+  "multiple_sensitivity": [
+    {
+      "multiple": 15,
+      "prices_usd": [
+        290.3225806451612,
+        330.241935483871,
+        370.1612903225806,
+        410.0806451612903,
+        450
+      ]
+    },
+    {
+      "multiple": 17.8,
+      "prices_usd": [
+        344.51612903225805,
+        391.88709677419354,
+        439.258064516129,
+        486.6290322580645,
+        534
+      ]
+    },
+    {
+      "multiple": 20,
+      "prices_usd": [
+        387.0967741935483,
+        440.3225806451613,
+        493.54838709677415,
+        546.7741935483871,
+        600
+      ]
+    },
+    {
+      "multiple": 22,
+      "prices_usd": [
+        425.8064516129032,
+        484.35483870967744,
+        542.9032258064516,
+        601.4516129032257,
+        660
+      ]
+    }
+  ],
+  "evidence_requirements": [
+    "dated price and FX, adjusted for splits",
+    "point-in-time EPS forecasts by fiscal quarter and year with basis, available_at and period end",
+    "independently specified multiple range and comparable evidence",
+    "issuer event timestamps, guidance and earnings revisions",
+    "source, snapshot IDs, expiry and input manifest hash"
+  ],
+  "calibration": {
+    "status": "unperformed",
+    "method": "Compare mechanical NTM baseline to conditional horizon lead using rolling point-in-time estimates, independent multiple anchors and out-of-sample error. Compare forecasted milestone timing and realized total return after costs. Do not infer unique weights from prices alone.",
+    "falsifiers": [
+      "EPS revisions or multiple movement explain price change without horizon lead",
+      "estimated lead unstable across reasonable multiple range",
+      "out-of-sample timing error not improved versus NTM benchmark",
+      "missing stale or incompatible source data"
+    ]
+  },
+  "checks": {
+    "mode": "in-session JavaScript arithmetic",
+    "tests": {
+      "base": true,
+      "terminal": true,
+      "midpoint": true,
+      "monotone": true,
+      "terminal_return": true
+    },
+    "ci": "not_run"
+  }
+}
