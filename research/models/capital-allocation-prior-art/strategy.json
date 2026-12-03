@@ -1,0 +1,29 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "strategy",
+  "kind": "strategy",
+  "title": "Preserve optionality before optimizing growth",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "buffett-2020",
+    "buffett-2017"
+  ],
+  "content": {
+    "objective": "Maximize sustainable net wealth, subject to liquidity and loss constraints.",
+    "rules": [
+      "Meet mandatory obligations and maintain a liquidity reserve.",
+      "Compare debt savings and competing investments over matching horizons, net of taxes and costs.",
+      "Do not equate expected risky returns with contractually avoidable financing cost.",
+      "Treat forced liquidation and funding gaps as constraints."
+    ],
+    "exceptions": [
+      "Employer match, subsidies, tax deductibility, prepayment fees, promotional rates, required reserve and liquidity needs can change rankings."
+    ],
+    "related": [
+      "theory",
+      "methods",
+      "formulas"
+    ]
+  }
+}
