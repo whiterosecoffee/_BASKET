@@ -1,0 +1,3 @@
+# Incremental capital comparison
+
+**Problem:** A nominal return alone cannot rank debt repayment, holding, reinvestment, or rotation. Compare incremental net wealth over aligned horizons after financing, tax, transaction and liquidity constraints. See methods.json for inputs/outputs; formulas.json for domains and examples; evidence.json for falsifiers. The seed covers only the first article entry and independently sourced leverage remarks. Unverified citation lineages remain planned. Adoption requires the existing schema owner's review; this is not an investment recommendation or a new engine.
