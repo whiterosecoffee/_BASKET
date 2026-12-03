@@ -1,0 +1,275 @@
+{
+  "version": "0.1.1",
+  "observed_at": "2026-12-03",
+  "ingested_at": null,
+  "market_effective_at": "2026-12-02T16:00:00-05:00",
+  "currency": "USD",
+  "status": "historical_close_research_provisional",
+  "parent_snapshot": "snapshot-2026-11-30.json",
+  "sources": {
+    "crwv": "https://stockanalysis.com/stocks/crwv/",
+    "nbis": "https://stockanalysis.com/stocks/nbis/",
+    "iren": "https://stockanalysis.com/stocks/iren/",
+    "nvda": "https://finance.yahoo.com/quote/NVDA/history/",
+    "crwv_fin": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/",
+    "nbis_fin": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm",
+    "nbis_guidance": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+    "iren_fin": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm",
+    "nvda_commit": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+    "nvda_israel": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx",
+    "loan": "https://finance.yahoo.com/markets/stocks/articles/coreweave-speeds-4-3-billion-182328590.html",
+    "selectivity": "https://finance.yahoo.com/technology/ai/articles/coreweave-nebius-iren-fall-nvidia-125954664.html",
+    "hut": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+    "crwv_est": "https://stockanalysis.com/stocks/crwv/forecast/",
+    "nbis_est": "https://stockanalysis.com/stocks/nbis/forecast/",
+    "iren_est": "https://stockanalysis.com/stocks/iren/forecast/",
+    "crwv_ev": "https://finviz.com/stock?t=crwv",
+    "nbis_ev": "https://stockanalysis.com/stocks/nbis/statistics/",
+    "iren_ev": "https://stockanalysis.com/stocks/iren/statistics/",
+    "rally": "https://www.tipranks.com/news/why-coreweave-nebius-and-iren-stocks-are-falling-in-pre-market-today-december-2"
+  },
+  "market": [
+    {
+      "ticker": "CRWV",
+      "close": 52.11,
+      "prior_close": 51.03,
+      "dec1_return_reported_pct": 6.4,
+      "high52": 138.25,
+      "shares_m": 556.13,
+      "cap_b": 28.98,
+      "ev_b": 89.61,
+      "ttm_rev_b": 9.89,
+      "source": "https://stockanalysis.com/stocks/crwv/",
+      "ev_source": "https://finviz.com/stock?t=crwv",
+      "consensus": [
+        {
+          "period_end": "2026-12-31",
+          "revenue_b": 13.11,
+          "eps": -3.75
+        },
+        {
+          "period_end": "2027-12-31",
+          "revenue_b": 27.15,
+          "eps": -1.78
+        }
+      ],
+      "consensus_source": "https://stockanalysis.com/stocks/crwv/forecast/",
+      "dec2_return_pct": 2.1164021164021163,
+      "two_session_return_pct": 8.651851851851866,
+      "peak_compression_pct": -62.307414104882454,
+      "ev_ttm_sales": 9.06066734074823,
+      "cap_next_fiscal_sales": 1.0674033149171271,
+      "ev_next_fiscal_sales_static": 3.3005524861878452,
+      "threshold_2030": {
+        "target_price": 182.385,
+        "required_eps_at_25x": 7.2954,
+        "net_income_b_at_25pct_dilution": 5.0714885025
+      }
+    },
+    {
+      "ticker": "NBIS",
+      "close": 102.32,
+      "prior_close": 103.64,
+      "dec1_return_reported_pct": 8.72,
+      "high52": 299.86,
+      "shares_m": 292.9,
+      "cap_b": 29.97,
+      "ev_b": 38.64,
+      "ttm_rev_b": 2.19,
+      "source": "https://stockanalysis.com/stocks/nbis/",
+      "ev_source": "https://stockanalysis.com/stocks/nbis/statistics/",
+      "consensus": [
+        {
+          "period_end": "2026-12-31",
+          "revenue_b": 3.15,
+          "eps": -1.12
+        },
+        {
+          "period_end": "2027-12-31",
+          "revenue_b": 12.34,
+          "eps": -2.91
+        }
+      ],
+      "consensus_source": "https://stockanalysis.com/stocks/nbis/forecast/",
+      "dec2_return_pct": -1.2736395214203111,
+      "two_session_return_pct": 7.335299112311833,
+      "peak_compression_pct": -65.87740945774696,
+      "ev_ttm_sales": 17.643835616438356,
+      "cap_next_fiscal_sales": 2.4286871961102108,
+      "ev_next_fiscal_sales_static": 3.1312803889789302,
+      "threshold_2030": {
+        "target_price": 358.12,
+        "required_eps_at_25x": 14.3248,
+        "net_income_b_at_25pct_dilution": 5.244667399999999
+      }
+    },
+    {
+      "ticker": "IREN",
+      "close": 16.26,
+      "prior_close": 15.78,
+      "dec1_return_reported_pct": 5.98,
+      "high52": 70.71,
+      "shares_m": 424.36,
+      "cap_b": 6.9,
+      "ev_b": 13.59,
+      "ttm_rev_b": 0.69501,
+      "source": "https://stockanalysis.com/stocks/iren/",
+      "ev_source": "https://stockanalysis.com/stocks/iren/statistics/",
+      "consensus": [
+        {
+          "period_end": "2027-06-30",
+          "revenue_b": 2.32,
+          "eps": -1.66
+        },
+        {
+          "period_end": "2028-06-30",
+          "revenue_b": 7.12,
+          "eps": 0.27
+        }
+      ],
+      "consensus_source": "https://stockanalysis.com/stocks/iren/forecast/",
+      "dec2_return_pct": 3.041825095057038,
+      "two_session_return_pct": 9.20372623574146,
+      "peak_compression_pct": -77.00466694951209,
+      "ev_ttm_sales": 19.553675486683645,
+      "cap_next_fiscal_sales": 0.9691011235955056,
+      "ev_next_fiscal_sales_static": 1.9087078651685392,
+      "threshold_2030": {
+        "target_price": 56.910000000000004,
+        "required_eps_at_25x": 2.2764,
+        "net_income_b_at_25pct_dilution": 1.20751638
+      }
+    }
+  ],
+  "benchmark": {
+    "ticker": "NVDA",
+    "close": 151.72,
+    "nov30_close": 152.55,
+    "dec1_close": 156.42,
+    "two_session_price_return_pct": -0.544083906915771,
+    "source": "https://finance.yahoo.com/quote/NVDA/history/",
+    "note": "Use raw Dec1 close 156.42 implied by quoted Dec2 change; historical Yahoo table also shows 156.67 unadjusted and 156.42 dividend-adjusted. Two-session raw close calculation excludes dividends."
+  },
+  "equal_weight_reference": {
+    "initial_weights": "one third each at Nov30 close; no rebalance",
+    "return_pct": 8.396959066635054,
+    "precision": "approximate; Dec1 reported rounded returns"
+  },
+  "quarter": {
+    "period_end": "2026-09-30",
+    "unit": "USD billions",
+    "crwv": {
+      "revenue": 3.661,
+      "adjusted_ebitda": 2.256,
+      "operating_income": 0.207,
+      "net_interest": 0.846,
+      "net_loss": -0.709,
+      "source": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/"
+    },
+    "nbis": {
+      "revenue": 0.9808,
+      "adjusted_ebitda": 0.4658,
+      "net_continuing_loss": -0.0375,
+      "adjusted_net_income": 0.0909,
+      "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm"
+    },
+    "iren": {
+      "revenue": 0.228,
+      "adjusted_ebitda": 0.066,
+      "net_loss": -0.263,
+      "debt": 9.897,
+      "cash_unrestricted": 3.522,
+      "source": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+    }
+  },
+  "events": [
+    {
+      "date": "2026-11-30",
+      "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx",
+      "type": "issuer_announcement",
+      "nbis_contracted_mw_lower_bound": 200,
+      "group_gpu_lower_bound": 200000,
+      "note": "All four partners combined GPUs, phased through 2030; not all Nebius."
+    },
+    {
+      "date": "2026-12-01",
+      "source": "https://finance.yahoo.com/technology/ai/articles/coreweave-nebius-iren-fall-nvidia-125954664.html",
+      "type": "third_party_report",
+      "note": "NVIDIA CFO emphasizes selective deals and funding readiness."
+    },
+    {
+      "date": "2026-12-02",
+      "source": "https://finance.yahoo.com/markets/stocks/articles/coreweave-speeds-4-3-billion-182328590.html",
+      "type": "third_party_report",
+      "facility_b": 4.3,
+      "orders_lower_bound_b": 8,
+      "status": "marketing; not confirmed closed or funded",
+      "note": "Six-year Meta-related asset-backed facility."
+    },
+    {
+      "date": "2026-12-01",
+      "source": "https://www.hut8.com/news-insights/press-releases/hut-8-signs-18-year-usd7-2-billion-lease-with-a-developer-of-frontier-ai-models-and-launches-its",
+      "type": "issuer_announcement",
+      "lease_b": 7.2,
+      "years": 18,
+      "utility_mw": 200,
+      "completion_target": "2027-Q2",
+      "note": "HUT signed lease; not realized revenue; adjacent landlord."
+    }
+  ],
+  "financing": {
+    "nvda": {
+      "as_of": "2026-10-25",
+      "conditional_commitments_b": 32,
+      "prior_quarter_b_reported": 36,
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+      "note": "Conditional maximum, not backlog or funded capital; prior quarter from selectivity article."
+    },
+    "nbis": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "calendar_2027_revenue_b": [
+        12,
+        13
+      ],
+      "capex_b": [
+        40,
+        45
+      ],
+      "expected_capex_coverage_pct": [
+        75,
+        85
+      ],
+      "pretax_breakeven_target": "2027-Q4",
+      "remaining_funding_range_b": [
+        6,
+        11.25
+      ],
+      "note": "Arithmetic uncovered share of proposed capex, not equity requirement; additional funding sources may be available."
+    },
+    "iren": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm",
+      "fy27_remaining_capex_b": 15,
+      "identified_cash_committed_finance_prepayments_b": 9,
+      "additional_target_funding_b": 6,
+      "contracted_funded_arr_b_lower_bound": 4,
+      "arr_target": "2027-01 to 2027-02",
+      "note": "ARR run rate not recognized revenue; cash includes restricted and financing/prepayments not necessarily received."
+    }
+  },
+  "scenario_assumptions": {
+    "target_price_return_pct": 250,
+    "terminal_pe": 25,
+    "cumulative_share_growth_pct": 25,
+    "classification": "illustrative hurdle, not forecast or recommendation",
+    "unknowns": [
+      "2030 revenue and margin",
+      "maintenance capex and financing flows",
+      "future debt and dilution",
+      "issuer-verified diluted share bridge",
+      "calendarized IREN comparison",
+      "same-session premarket prices",
+      "non-core sleeve refresh"
+    ],
+    "ttd": "historical close; not live"
+  }
+}
