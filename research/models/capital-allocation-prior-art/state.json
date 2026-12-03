@@ -1,0 +1,33 @@
+{
+  "id": "capital-allocation-prior-art",
+  "owner": "B04",
+  "issue": 347,
+  "branch": "work/347-capital-allocation-prior-art",
+  "status": "research_candidate",
+  "purpose": "Reusable public-source financial decision principles and lineage pilot",
+  "schema_ref": "research.schema.json",
+  "sources_ref": "sources.json",
+  "perspectives": [
+    "family.json",
+    "theory.json",
+    "strategy.json",
+    "tactics.json",
+    "methods.json",
+    "formulas.json",
+    "evidence.json",
+    "lineage.json",
+    "adoption.json"
+  ],
+  "objectives": [
+    "Model debt-cost comparison and leverage discipline",
+    "Retain independent alternatives and verified lineage",
+    "Qualify adoption via the existing schema owner"
+  ],
+  "planned_nodes": [
+    "Kelly primary text",
+    "Graham margin of safety",
+    "Modigliani–Miller primary text",
+    "Behavioral-finance follow-on studies"
+  ],
+  "next_action": "Validate references and examples; seek schema-owner compatibility review; no runtime adoption implied."
+}

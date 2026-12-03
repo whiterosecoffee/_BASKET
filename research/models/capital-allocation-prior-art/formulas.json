@@ -1,0 +1,146 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "formulas",
+  "kind": "formula",
+  "title": "Deterministic comparison primitives",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "fisher-1930",
+    "buffett-2020",
+    "thorp-2011",
+    "busseti-2016"
+  ],
+  "content": {
+    "formulas": [
+      {
+        "id": "simple-debt-saving",
+        "expression": "P * r * t",
+        "units": "USD",
+        "inputs": {
+          "P": "principal USD",
+          "r": "annual simple rate decimal",
+          "t": "years"
+        },
+        "domain": "P>=0, r>=0, t>=0; principal stays outstanding without prepayment; no fees or tax effects",
+        "example": {
+          "P": 10000,
+          "r": 0.18,
+          "t": 1,
+          "result": 1800
+        }
+      },
+      {
+        "id": "effective-annual-rate",
+        "expression": "(1 + APR / m)^m - 1",
+        "units": "decimal annual rate",
+        "inputs": {
+          "APR": "nominal annual rate decimal",
+          "m": "compounding periods per year"
+        },
+        "domain": "APR>=0, m positive integer; no interim cashflows, constant rate",
+        "example": {
+          "APR": 0.18,
+          "m": 12,
+          "result": 0.19561817146153393
+        }
+      },
+      {
+        "id": "pretax-hurdle",
+        "expression": "r_debt / (1 - tax)",
+        "units": "decimal annual rate",
+        "inputs": {
+          "r_debt": "effective nondeductible debt cost",
+          "tax": "effective tax rate on investment return"
+        },
+        "domain": "0<=tax<1; same horizon, full tax at period end, no fees, deterministic alternatives",
+        "example": {
+          "r_debt": 0.18,
+          "tax": 0.25,
+          "result": 0.24
+        }
+      },
+      {
+        "id": "cashflow-npv",
+        "expression": "sum(delta_CF_t / (1 + d)^t) for t=0..T",
+        "units": "USD",
+        "inputs": {
+          "delta_CF_t": "incremental net cashflow USD, including initial outlay",
+          "d": "consistent per-period discount rate",
+          "t": "period index"
+        },
+        "domain": "d>-1; cashflow dates aligned; discount rate must reflect decision context; risk not eliminated by NPV"
+      },
+      {
+        "id": "compound-wealth",
+        "expression": "W0 * product(1 + r_t)",
+        "units": "USD",
+        "inputs": {
+          "W0": "initial wealth USD",
+          "r_t": "net period portfolio return decimal"
+        },
+        "domain": "W0>=0; r_t>=-1 for unlevered limited-liability portfolio; no external flows",
+        "example": {
+          "W0": 10000,
+          "r_t": [
+            -0.5,
+            1
+          ],
+          "result": 10000
+        }
+      },
+      {
+        "id": "rotation-delta",
+        "expression": "terminal_wealth_switch - terminal_wealth_hold",
+        "units": "USD",
+        "inputs": {
+          "terminal_wealth_switch": "common-horizon wealth after all trade costs, taxes and distributions",
+          "terminal_wealth_hold": "common-horizon wealth after costs, taxes and distributions"
+        },
+        "domain": "Same starting capital, dates and scenario assumptions; avoid double-counting dividend or buyback effects",
+        "example": {
+          "terminal_wealth_switch": 11800,
+          "terminal_wealth_hold": 12000,
+          "result": -200
+        }
+      },
+      {
+        "id": "leveraged-return",
+        "expression": "L * R - (L - 1) * c",
+        "units": "decimal period return",
+        "inputs": {
+          "L": "asset exposure / starting equity",
+          "R": "asset total return",
+          "c": "borrowing rate over same period"
+        },
+        "domain": "L>=1; single period; no forced liquidation, fees or flows; model can be invalid before endpoint if collateral breached",
+        "example": {
+          "L": 2,
+          "R": -0.3,
+          "c": 0.1,
+          "result": -0.7
+        }
+      },
+      {
+        "id": "kelly-binary",
+        "expression": "(b*p-(1-p))/b",
+        "units": "fraction of wealth",
+        "inputs": {
+          "b": "net gain per dollar staked",
+          "p": "known success probability"
+        },
+        "domain": "b>0, 0<=p<=1, binary payoff, repeated stationary trials; no probability estimates inferred from market narratives; long-only stake clipped to [0,1] if appropriate",
+        "example": {
+          "b": 1,
+          "p": 0.55,
+          "result": 0.10000000000000009
+        }
+      }
+    ],
+    "related": [
+      "methods",
+      "strategy",
+      "lineage"
+    ]
+  }
+}

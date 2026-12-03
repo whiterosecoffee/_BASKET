@@ -1,0 +1,50 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "evidence",
+  "kind": "evidence",
+  "title": "Evidence strength and competing mechanisms",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "buffett-2020",
+    "buffett-2017",
+    "fisher-1930",
+    "kettle-2016",
+    "myers-2003",
+    "busseti-2016"
+  ],
+  "content": {
+    "claims": [
+      {
+        "claim": "Buffett prioritizes retiring costly debt",
+        "type": "attributed_statement",
+        "ref": "buffett-2020",
+        "limit": "Illustrative advice, not universal mathematical proof"
+      },
+      {
+        "claim": "Repayment concentration may improve motivation",
+        "type": "empirical_abstract",
+        "ref": "kettle-2016",
+        "limit": "Not proof of universal interest savings; effect depends on adherence"
+      },
+      {
+        "claim": "Corporate leverage has multiple theoretical mechanisms",
+        "type": "review",
+        "ref": "myers-2003",
+        "limit": "Not individual debt advice"
+      },
+      {
+        "claim": "Drawdown-constrained growth optimization can be formulated",
+        "type": "model",
+        "ref": "busseti-2016",
+        "limit": "Model assumptions and simulation; not validated for these equities"
+      }
+    ],
+    "falsifiers": [
+      "Prepayment does not actually avoid stated interest.",
+      "Liquidity shortfall offsets savings.",
+      "Behavioral alternative improves realized repayment enough to offset incremental interest.",
+      "Market rotation advantage disappears after costs or out-of-sample testing."
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Capital allocation prior-art pilot
+
+Read the repository root AGENTS.md and local state.json first. B04 owns this isolated research directory only. Read sources.json and the specific typed perspective files needed by the task; use research.schema.json as a candidate local shape contract, not a shared runtime contract. Treat attributed claims, mathematical derivations, empirical findings and analytical parallels separately. Do not infer a citation lineage from chronology. Keep the next research node planned until evidence is collected. Compare alternatives using common horizons, net USD cashflows, liquidity, and scenario constraints. Do not create a new production engine or modify shared schemas. Review against adoption.json before requesting governance handoff.

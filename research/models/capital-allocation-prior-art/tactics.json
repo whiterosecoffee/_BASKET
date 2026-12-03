@@ -1,0 +1,33 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "tactics",
+  "kind": "tactic",
+  "title": "Repayment prioritization and rotation discipline",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "buffett-2020",
+    "kettle-2016"
+  ],
+  "content": {
+    "variants": [
+      {
+        "id": "avalanche",
+        "description": "After minimum obligations, prioritize highest effective marginal interest cost for fixed repayment budget and stable terms."
+      },
+      {
+        "id": "snowball",
+        "description": "Concentrate payment on smallest balance if adherence improves; compare total cost and actual adherence."
+      },
+      {
+        "id": "rotation",
+        "description": "Compare switching and holding under common USD horizon with tax, spread, fees and adverse paths; research adaptation, not Buffett's strategy."
+      }
+    ],
+    "related": [
+      "strategy",
+      "methods",
+      "evidence"
+    ]
+  }
+}
