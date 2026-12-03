@@ -1,0 +1,162 @@
+{
+  "schema": "basket.rebound_progression_design@0.1",
+  "status": "planned_extension_not_implemented",
+  "parent": "feature-design.md",
+  "purpose": "Reusable comparison of drawdown episode, rebound leadership, and price-versus-fundamental recovery to inform capital rotation without claiming prediction.",
+  "proposed_receiver": {
+    "repository": "whiterosecoffee/_PATTERNS",
+    "skill_path": "_TICKERS/skills/analyze-rebound-progression/",
+    "implementation": "compose B04 existing relative_value/rebound.py and B06 traversal; no duplicate engine or price store",
+    "owner": "pending B00/Patterns owner confirmation"
+  },
+  "prior_art": [
+    {
+      "ref": "https://github.com/whiterosecoffee/_BASKET/pull/316",
+      "pin": "fce4e2b12045cf3ca2b762d8b5d25e242db408be",
+      "path": "engines/valuation/relative_value/rebound.py",
+      "blob": "c94bbb394819403e8221595356aa34f87eee96a4",
+      "adopt": "existing rolling extrema, split guard, empirical forward study; separate forward labels from point-in-time features; replace fixed independent extrema with ordered episode state; explicit full coverage and repeated episode dependencies"
+    },
+    {
+      "ref": "https://github.com/whiterosecoffee/_BASKET/pull/282",
+      "pin": "94c3c472197c4853ccb2cf0dffbc73b69ae1fbf7",
+      "adopt": "source and availability validation; compose existing traversal, no unverified live claims"
+    },
+    {
+      "ref": "https://github.com/whiterosecoffee/_PATTERNS/tree/main/_TOOLS/_TRAVERSAL/volume-zone-engine",
+      "adopt": "range and volume context; experimental host acceptance pending"
+    },
+    {
+      "ref": "https://github.com/whiterosecoffee/_PATTERNS/issues/83",
+      "adopt": "calendarized forward growth"
+    },
+    {
+      "ref": "https://github.com/whiterosecoffee/_PATTERNS/issues/93",
+      "adopt": "multi-method stock valuation"
+    },
+    {
+      "ref": "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
+      "adopt": "momentum hypothesis; study is intermediate horizon, not proof of a daily signal"
+    },
+    {
+      "ref": "https://doi.org/10.1093/rfs/3.2.175",
+      "adopt": "lead-lag and reversal hypotheses; distinguish shared market causes from causal leadership"
+    }
+  ],
+  "input_contract": {
+    "required": [
+      "ticker set",
+      "benchmark set",
+      "common as_of",
+      "ordered completed daily observations",
+      "adjustment and corporate-action basis",
+      "available_at timestamps",
+      "exchange calendar and coverage",
+      "immutable anchor definition"
+    ],
+    "optional": [
+      "same-clock intraday snapshot",
+      "historical valuation input revisions",
+      "event evidence",
+      "liquidity/volume",
+      "risk/cost assumptions"
+    ],
+    "missing": "null + reason; fail closed on stale, mixed session or insufficient comparable data"
+  },
+  "output_contract": {
+    "per_ticker": [
+      "ordered peak/trough episode ID and event/confirmation dates",
+      "drawdown",
+      "rebound",
+      "linear/log repair",
+      "headroom",
+      "elapsed sessions",
+      "threshold attainment and retention",
+      "retest downside",
+      "relative return",
+      "volatility-normalized progress",
+      "forward valuation/return hurdles",
+      "quality and freshness"
+    ],
+    "cohort": [
+      "common date normalized returns",
+      "own trough normalized return",
+      "leader changes",
+      "rank gaps",
+      "dispersion and breadth",
+      "relative price ratios",
+      "benchmark residuals"
+    ],
+    "separate": [
+      "retrospective episode statistics",
+      "causal as-of observations",
+      "conditional scenarios",
+      "empirically validated forecasts"
+    ]
+  },
+  "planned_nodes": [
+    {
+      "id": "episode_state",
+      "priority": 1,
+      "method": "maintain running peak then trough; freeze observed anchors per episode version; new lows append revision; no retrospective entry at low; mark same-bar ordering unknown"
+    },
+    {
+      "id": "relative_progression",
+      "priority": 2,
+      "method": "rank rebound and repair separately; timestamp first qualifying close, persistence and rank changes; compare common-date returns and beta-adjusted residual on matched horizons"
+    },
+    {
+      "id": "valuation_bridge",
+      "priority": 3,
+      "method": "calendarize same-horizon forecasts; compare point-in-time forecast revisions vs price/multiple repricing; decompose earnings/share and multiple changes; net debt, dilution, distributions and required return"
+    },
+    {
+      "id": "risk_and_falsification",
+      "priority": 4,
+      "method": "retest, lower low, earnings downgrade, financing shortfall, volume-confirmation, stress costs, benchmark and missed rebound; no combined score without validation"
+    },
+    {
+      "id": "walk_forward",
+      "priority": 5,
+      "method": "freeze as-of data and group membership, holdout episodes, block-bootstrap dates and ticker clusters, include delisted names, spreads/taxes/costs; compare hold and equal weight; disclose sample size and uncertainty"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "test": "H=100,L=20,P=40: compression=-80%, rebound=100%, repair=25%, headroom=150%; multiplicative identity"
+    },
+    {
+      "id": "A2",
+      "test": "low before high cannot be paired as a drawdown; same daily bar ambiguity explicitly reported"
+    },
+    {
+      "id": "A3",
+      "test": "new lower low creates a new episode revision; old results stay immutable; no look-ahead replay"
+    },
+    {
+      "id": "A4",
+      "test": "missing bars or incompatible split bases block comparable ranks; flat range returns null"
+    },
+    {
+      "id": "A5",
+      "test": "reproduce Dec3 fixture and Nov25 leadership turnover at source-pinned observation times"
+    },
+    {
+      "id": "A6",
+      "test": "fiscal-year mismatch yields unavailable common-horizon multiple until calendarized"
+    },
+    {
+      "id": "A7",
+      "test": "hypothetical timing edge not promoted without out-of-sample net-cost advantage and independent test"
+    }
+  ],
+  "fixture": "rebound-2026-12-03T174936Z.json",
+  "limitations": [
+    "provider raw daily bars not persisted by this owner",
+    "two branch-root probes returned 404; published receipt and main registry routes available",
+    "B04 rebound real mounted archive replay pending per PR316",
+    "no independent predictive validation"
+  ],
+  "next_action": "B04 #328 owner review extension against existing rebound.py, with B06 #278 and Patterns skill owner; smallest real-data fixture before new engine code"
+}
