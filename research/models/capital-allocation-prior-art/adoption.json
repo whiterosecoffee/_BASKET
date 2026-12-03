@@ -1,0 +1,30 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "adoption",
+  "kind": "adoption",
+  "title": "Candidate integration sequence",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "skos-2009",
+    "fisher-1930"
+  ],
+  "content": {
+    "status": "proposal_only",
+    "requirements": [
+      "Resolve current authoritative registry and reusable record envelope before adopting new schema.",
+      "Keep concept identity independent of source document and separate typed semantic edges from provenance.",
+      "Separate evidence, theory, formula, method, tactic and adoption status.",
+      "Keep planned nodes distinct from verified claims; no inference of intellectual influence from chronological order.",
+      "Register only after owner review; use existing validation and evidence flow."
+    ],
+    "acceptance": [
+      "Source and object pointers resolve; reject duplicate IDs and dangling refs.",
+      "Reject unsupported direct lineage and incompatible units.",
+      "Negative tests reject invalid rates and probabilities; prevent double-counting of share repurchases.",
+      "Receiver can discover and replay a fixture through existing registry without creating a second runtime.",
+      "No adoption claim before independent readback and consumer test."
+    ],
+    "next_action": "Route pilot to schema owner for compatibility review and explicit decision on shared contract; retain existing ownership."
+  }
+}
