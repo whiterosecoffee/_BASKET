@@ -1,0 +1,166 @@
+{
+  "schema": "basket.international_ai_integrator_screen@0.1-research",
+  "as_of": "2026-12-03",
+  "owner": "B17",
+  "source_issue": 118,
+  "branch": "work/118-skilled-ai-deployment-basket",
+  "scope": "International primary listings comparison, not automatically eligible in US tradable ETF",
+  "objective": "Find high margin scalable AI and emerging-tech integration companies; discriminate AI revenue/contract mix, margin basis, organic vs acquisition and fair-value risk",
+  "rows": [
+    {
+      "ticker": "COFORGE",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_usd_yoy_pct": 40.1,
+      "operating_margin_pct": 16,
+      "margin_basis": "EBIT",
+      "forward_pe_approx": 30.8,
+      "products": [
+        "Forge-X",
+        "AgentSphere",
+        "Quasar"
+      ],
+      "rating": "growth_leader_but_acquisition_and_valuation_risk",
+      "source": "https://news.coforge.com/newsroom/press-release/coforge-delivers-an-outstanding-performance-revenue-growth-536-yoy-raises-ebit-margin-guidance-for-the-year"
+    },
+    {
+      "ticker": "PERSISTENT",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_usd_yoy_pct": 20,
+      "operating_margin_pct": 15,
+      "margin_basis": "EBIT",
+      "forward_pe_approx": 38.49,
+      "products": [
+        "Persistent GenAI Hub",
+        "3C Enterprise Context"
+      ],
+      "rating": "growth_with_rich_valuation_and_acquisition_risk",
+      "source": "https://www.persistent.com/media/press-releases/q2-fy27-results/"
+    },
+    {
+      "ticker": "ECLERX",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_usd_yoy_pct": 10.6,
+      "operating_margin_pct": 23.9,
+      "margin_basis": "operating EBITDA",
+      "forward_pe_approx": 18.06,
+      "products": [
+        "Compliance Manager",
+        "DocIntel",
+        "Market360",
+        "GenAI360",
+        "Roboworx CogniFlows"
+      ],
+      "rating": "attractive_profit_capture_screen",
+      "source": "https://eclerx.com/products/"
+    },
+    {
+      "ticker": "REY",
+      "venue": "BIT",
+      "country": "Italy",
+      "revenue_growth_local_ytd_pct": 9.2,
+      "operating_margin_pct": 17.9,
+      "margin_basis": "9M EBITDA",
+      "forward_pe_approx": 15.86,
+      "products": [
+        "Neurons Reply",
+        "Agent 365 implementation",
+        "OpenAI Cognita Reply"
+      ],
+      "rating": "high_value_distribution_screen",
+      "source": "https://www.reply.com/en/newsroom/financial-news/the-board-of-directors-approves-the-quarterly-financial-report-as-of-30-september-2026"
+    },
+    {
+      "ticker": "NETC",
+      "venue": "CPH",
+      "country": "Denmark",
+      "revenue_growth_9m_ex_banking_cc_pct": 12.7,
+      "operating_margin_pct": null,
+      "margin_basis": "2026 guidance adjusted EBITDA 16-19%",
+      "forward_pe_approx": 17.03,
+      "products": [
+        "PULSE",
+        "AMPLIO",
+        "AMI"
+      ],
+      "rating": "recurring_government_platform_screen",
+      "source": "https://view.news.eu.nasdaq.com/view?id=bd4c27a66bcdcc4d0a935fbca67a0989d&lang=en&src=listed"
+    },
+    {
+      "ticker": "LATENTVIEW",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_inr_yoy_pct": 14.2,
+      "operating_margin_pct": 20.7,
+      "margin_basis": "adjusted EBITDA",
+      "forward_pe_approx": 17.76,
+      "products": [
+        "AI data engineering and analytics"
+      ],
+      "rating": "small_cap_value_screen_with_earnings_mismatch",
+      "source": "https://nsearchives.nseindia.com/corporate/LATENTVIEW_31102026221946_SE_Intimation__Covering_letter_Press_release_Signed.pdf"
+    },
+    {
+      "ticker": "HAPPSTMNDS",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_usd_yoy_pct": 3.6,
+      "operating_margin_pct": 18.5,
+      "margin_basis": "operating margin",
+      "forward_pe_approx": null,
+      "products": [
+        "Rel(AI)Build",
+        "Enterprise AI Platform"
+      ],
+      "rating": "merger_dependence",
+      "source": "https://www.happiestminds.com/press-releases/happiest-minds-reports-q2-fy27-revenues-of-%E2%82%B9645-crores-up-12-5-y-o-y-with-operating-margins-growing-at-22-4-y-o-y-and-adjusted-pat-growing-at-20-7-y-o-y/"
+    },
+    {
+      "ticker": "MASTEK",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_usd_yoy_pct": -0.8,
+      "operating_margin_pct": 14.4,
+      "margin_basis": "operating EBITDA",
+      "forward_pe_approx": null,
+      "products": [
+        "service-as-software in healthcare"
+      ],
+      "rating": "pipeline_not_yet_revenue",
+      "source": "https://www.mastek.com/pressreleases/mastek-q2-fy27-financial-results/"
+    },
+    {
+      "ticker": "ZENSARTECH",
+      "venue": "NSE",
+      "country": "India",
+      "revenue_growth_usd_yoy_pct": 2.1,
+      "operating_margin_pct": 15.8,
+      "margin_basis": "EBITDA",
+      "forward_pe_approx": null,
+      "products": [
+        "ZenseAI"
+      ],
+      "rating": "weak_reported_growth",
+      "source": "https://www.zensar.com/newsroom/press-releases/zensar-registered-41-sequential-constant-currency-revenue-growth-for-q2fy27"
+    }
+  ],
+  "valuation_note": "Forward PE values are unsynchronized published vendor snapshots, not identical FY2027/2028 earning bases. Year end price scenarios remain null until validated prices/FX/EPS and venue mapping.",
+  "priority": [
+    "ECLERX",
+    "REY",
+    "NETC",
+    "LATENTVIEW",
+    "COFORGE",
+    "PERSISTENT"
+  ],
+  "portfolio_eligibility": "pending venue, US ADR accessibility, liquidity/FX and ownership consolidation",
+  "source_policy": "Company disclosures; multiple snapshots are third-party historical around Dec 2 2026; no invented 2026/27/28 price targets",
+  "dependencies": [
+    "B00 instrument and venue/ADR master #148",
+    "B02 point-in-time FX USD inputs",
+    "B04 earnings-based conditional valuation",
+    "B01 independent validation"
+  ]
+}
