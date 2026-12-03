@@ -1,6 +1,6 @@
 {
   "id": "vetf-hyperscalers",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "provisional",
   "owner": {
     "spark": "B17",
@@ -14,27 +14,53 @@
     {
       "ticker": "ORCL",
       "weight": null,
-      "status": "candidate"
+      "status": "candidate",
+      "region": "US"
     },
     {
       "ticker": "GOOGL",
       "weight": null,
-      "status": "candidate"
+      "status": "candidate",
+      "region": "US"
     },
     {
       "ticker": "META",
       "weight": null,
-      "status": "candidate"
+      "status": "candidate",
+      "region": "US"
     },
     {
       "ticker": "MSFT",
       "weight": null,
-      "status": "candidate"
+      "status": "candidate",
+      "region": "US"
     },
     {
       "ticker": "AMZN",
       "weight": null,
-      "status": "candidate"
+      "status": "candidate",
+      "region": "US"
+    },
+    {
+      "ticker": "BABA",
+      "region": "China",
+      "weight": null,
+      "status": "constituent",
+      "allocation_status": "unassigned"
+    },
+    {
+      "ticker": "TCEHY",
+      "region": "China",
+      "weight": null,
+      "status": "constituent",
+      "allocation_status": "unassigned"
+    },
+    {
+      "ticker": "BIDU",
+      "region": "China",
+      "weight": null,
+      "status": "constituent",
+      "allocation_status": "unassigned"
     }
   ],
   "excluded_duplicate": "GOOG",
@@ -56,22 +82,29 @@
       "HPE",
       "IBM"
     ],
-    "chinese_cloud": [
-      "BABA",
-      "TCEHY",
-      "BIDU"
-    ],
     "optical": [
       "LITE",
       "COHR",
       "AAOI"
+    ],
+    "secondary_cloud": [
+      "KC"
     ]
   },
   "dependencies": [
     "B02",
     "B04",
-    "B06"
+    "B06",
+    "B05",
+    "B19"
   ],
   "snapshot": "2026-12-03.json",
-  "next_action": "Retrieve synchronized December 3 prices and 200-session ranges; compare calendarized EPS and capital return scenarios."
+  "next_action": "Verify synchronized USD returns for eight core constituents; separately qualify China benchmark listing identities and relationship evidence through owners.",
+  "china_benchmark": {
+    "role": "comparison_signal_only",
+    "allocation_eligible": false,
+    "scope_ref": "china-benchmark-expansion.json",
+    "canonical_registration": "pending_owner_routing"
+  },
+  "relationship_proposals_ref": "cross_basket_relationships.json"
 }
