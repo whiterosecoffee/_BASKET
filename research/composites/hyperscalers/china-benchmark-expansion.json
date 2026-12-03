@@ -1,0 +1,231 @@
+{
+  "id": "vetf-china-expansion-proposal",
+  "version": "0.1.0",
+  "as_of": "2026-12-03",
+  "role": "comparison_signal_only",
+  "allocation_eligible": false,
+  "canonical_registration": "pending",
+  "groups": [
+    {
+      "segment": "cloud",
+      "candidates": [
+        {
+          "name": "Alibaba",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Tencent",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Baidu",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Kingsoft Cloud",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "accelerators",
+      "candidates": [
+        {
+          "name": "Cambricon",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Hygon",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Moore Threads",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Biren",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "foundries",
+      "candidates": [
+        {
+          "name": "SMIC",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Hua Hong",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "equipment",
+      "candidates": [
+        {
+          "name": "NAURA",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "AMEC",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "optics",
+      "candidates": [
+        {
+          "name": "Zhongji InnoLight",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Eoptolink",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Accelink",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "systems",
+      "candidates": [
+        {
+          "name": "Lenovo",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Inspur",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Foxconn Industrial Internet",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "packaging",
+      "candidates": [
+        {
+          "name": "JCET",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Tongfu Microelectronics",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "power_cooling",
+      "candidates": [
+        {
+          "name": "TBEA",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Envicool",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Kehua Tech",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "robotics",
+      "candidates": [
+        {
+          "name": "UBTech",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Estun",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Siasun",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "autonomous",
+      "candidates": [
+        {
+          "name": "BYD",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "XPeng",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "WeRide",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "Pony AI",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "energy_storage",
+      "candidates": [
+        {
+          "name": "CATL",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "BYD",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    },
+    {
+      "segment": "ai_models",
+      "candidates": [
+        {
+          "name": "Zhipu",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        },
+        {
+          "name": "MiniMax",
+          "status": "candidate_pending_exchange_and_exposure_verification"
+        }
+      ]
+    }
+  ],
+  "unlisted_context": [
+    "Huawei",
+    "ByteDance",
+    "DeepSeek"
+  ],
+  "references": [
+    "https://github.com/whiterosecoffee/_BASKET/issues/285",
+    "https://github.com/whiterosecoffee/_BASKET/issues/327",
+    "https://shizhibang.com/market/cn/",
+    "https://www.frontiertechintelligence.com/leaders/ai-infra/country/china",
+    "https://chinaaidispatch.com/companies/",
+    "https://www.atlasofaibuildout.com/countries/china/"
+  ],
+  "measurement": {
+    "base_currency": "USD",
+    "local_currency_preserved": true,
+    "benchmark_weights": null,
+    "eligibility": "listed issuer, material exposure, verified instrument and time-matched FX; duplicate listings and cross-segment tags deduplicated by issuer",
+    "domestic_first": "Assess domestic demand coverage, then export capacity and displacement; distinguish installed, qualified and announced capacity."
+  },
+  "unknowns": [
+    "Canonical vETF China owner not found in searched branches/issues",
+    "Listing identity and current eligibility of each candidate",
+    "Weights and price histories"
+  ]
+}
