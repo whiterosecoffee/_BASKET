@@ -1,6 +1,6 @@
 {
   "purpose": "US-tradable neocloud research sleeve, separate direct compute from landlords",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "owner": "B17-337",
   "branch": "work/337-vetf-neoclouds",
   "parents": [
@@ -21,6 +21,17 @@
     "rank 2030 shareholder returns after valuation qualification"
   ],
   "feature_design": "feature-design.md",
-  "evidence": "snapshot-2026-11-30.json",
-  "next_action": "Populate matched-date share-price, dilution, debt and GPU replacement economics for CRWV/NBIS/IREN using existing B04 methodology; expand after validation."
+  "evidence": "snapshot-2026-12-03.json",
+  "next_action": "Calendarize IREN, reconcile issuer share and debt bridges, model 2030 sustainable post-replacement equity cash flows and benchmark against NVDA. Refresh non-core sleeve separately.",
+  "prior_evidence": [
+    "snapshot-2026-11-30.json"
+  ],
+  "corrections": [
+    {
+      "record": "snapshot-2026-12-03.json",
+      "field": "benchmark.dec1_close",
+      "corrected_value": 156.67,
+      "reason": "156.42 is dividend-adjusted historical close, 156.67 unadjusted; two-session raw price return unchanged. Dec2 quoted daily change is dividend-adjusted."
+    }
+  ]
 }
