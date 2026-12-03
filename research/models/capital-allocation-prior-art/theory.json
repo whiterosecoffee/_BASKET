@@ -1,0 +1,35 @@
+{
+  "schema": "basket.capital_allocation.research@0.1",
+  "id": "theory",
+  "kind": "theory",
+  "title": "Opportunity cost, capital structure and geometric growth",
+  "as_of": "2026-12-03",
+  "status": "research_candidate",
+  "source_refs": [
+    "fisher-1930",
+    "myers-1984",
+    "myers-2003",
+    "thorp-2011",
+    "busseti-2016"
+  ],
+  "content": {
+    "principles": [
+      {
+        "id": "opportunity-cost",
+        "claim": "Compare alternative incremental cash flow streams, net of costs."
+      },
+      {
+        "id": "capital-structure",
+        "claim": "Debt changes financing exposure; tax benefits, distress costs, agency and information constraints matter."
+      },
+      {
+        "id": "geometric-growth",
+        "claim": "Long-run multiplicative wealth depends on compounded returns and avoiding terminal loss."
+      }
+    ],
+    "limitations": [
+      "No assumption that expected returns equal realizable returns.",
+      "Corporate funding tradeoffs are not consumer debt rules."
+    ]
+  }
+}
